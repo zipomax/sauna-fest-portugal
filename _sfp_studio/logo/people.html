@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SFP mark — people from above</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#1a1a1a;color:#ddd;font:13px "DM Mono",monospace}</style></head><body>
+<script>
+/* The round bench seen from above, people sitting on it, stove in the middle: the flyer reduced to a mark. */
+const C={green:'#0D3F2A',deep:'#062217',sage:'#7c8f6f',pink:'#F8B9B5',cream:'#FBEFDC',orange:'#F0764E',hot:'#FF6130',ink:'#1E1918'};
+const BG={
+  steam:[[0,C.deep],[.38,C.green],[.78,C.sage],[1,C.pink]],
+  flat:[[0,C.green],[1,C.green]],
+  night:[[0,C.deep],[.55,C.green],[1,'#165a3d']],
+  cream:[[0,C.cream],[.7,C.cream],[1,'#f3d9c6']],
+  pink:[[0,'#FBD6D1'],[.6,C.pink],[1,'#F4A39D']],
+};
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function bg(g,S,b){const r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.72);BG[b].forEach(([o,c])=>r.addColorStop(o,c));g.fillStyle=r;g.fillRect(0,0,S,S);}
+function grain(g,S){if(S<=64)return;const id=g.getImageData(0,0,S,S),d=id.data;seed=9;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*40;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);}
+const circ=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);};
+const ell=(g,x,y,rx,ry,a=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);};
+function paint(g,fill,o,S){g.fillStyle=fill;g.fill();if(o.line){g.lineWidth=S*o.line;g.strokeStyle=C.ink;g.stroke();}}
+
+/* hats seen from above, by seat (13 seats like the cast) */
+const HATS=['bell','cone','beanie','bell','fedora','bell','hair','afro','pony','turban','bell','hair','beanie'];
+function headTop(g,S,x,y,r,kind,o){
+  const k=o.hats?kind:'hair';
+  if(k==='fedora'){circ(g,x,y,r*1.75);paint(g,C.ink,o,S);circ(g,x,y,r*1.05);paint(g,C.cream,o,S);return;}
+  if(k==='beanie'||k==='turban'){circ(g,x,y,r*1.05);paint(g,C.cream,o,S);if(k==='beanie'){circ(g,x,y,r*.28);g.fillStyle=C.cream;g.fill();g.strokeStyle=C.ink;g.lineWidth=S*.004;g.stroke();}return;}
+  if(k==='cone'){circ(g,x,y,r*1.05);paint(g,C.orange,o,S);circ(g,x,y,r*.3);g.fillStyle=C.cream;g.fill();return;}
+  if(k==='afro'){circ(g,x,y,r*1.4);paint(g,C.ink,o,S);return;}
+  if(k==='bell'){circ(g,x,y,r*1.12);paint(g,C.ink,o,S);circ(g,x,y,r*.22);g.fillStyle='#3a302c';g.fill();return;}
+  circ(g,x,y,r);paint(g,o.headCol||C.ink,o,S);if(k==='pony'){ell(g,x,y-r*1.1,r*.35,r*.5);g.fillStyle=C.ink;g.fill();}}
+function faceUp(g,S,x,y,r,kind,o){ // leaning back, face to the sky (group photo): skin face, hair/hat at the back (outer side = -y)
+  if(o.hats&&kind!=='hair'&&kind!=='pony'){g.save();g.beginPath();g.rect(x-r*2,y-r*2.2,r*4,r*1.75);g.clip();headTop(g,S,x,y,r,kind,o);g.restore();}
+  else{circ(g,x,y-r*.25,r*1.02);paint(g,C.ink,o,S);}
+  circ(g,x,y+r*.12,r*.86);paint(g,C.orange,o,S);
+  if(S>=120){g.fillStyle=C.ink;const e=r*.13;circ(g,x-r*.32,y+r*.02,e);g.fill();circ(g,x+r*.32,y+r*.02,e);g.fill();
+    g.beginPath();g.arc(x,y+r*.3,r*.3,.15*Math.PI,.85*Math.PI);g.lineWidth=Math.max(1,S*.004);g.strokeStyle=C.ink;g.stroke();}}
+
+/* one bather from above, local frame: seat at (0,0), facing +y (towards the stove) */
+function person(g,S,o,i){const s=S*o.ps,kind=HATS[i%HATS.length];
+  if(o.style==='head'){headTop(g,S,0,0,s*.36,kind,o);return;}
+  if(o.style==='face'){if(o.shoulders){ell(g,0,-s*.02,s*.5,s*.26);paint(g,o.shCol||C.orange,o,S);}faceUp(g,S,0,-s*.1,s*(o.fr||.42),kind,o);return;}
+  if(o.style==='pill2'){const L=s*(o.pl||.6),W=s*(o.pw||.3);g.beginPath();g.roundRect(-W,-L*.35,W*2,L*1.35,W);paint(g,o.body||C.cream,o,S);
+    if(o.towelBand){g.beginPath();g.rect(-W,L*.25,W*2,L*.22);g.fillStyle=o.bandCol||C.orange;g.fill();}
+    const hr=W*(o.hr||.95);if(o.head==='face')faceUp(g,S,0,-L*.35+hr*.2,hr,kind,o);else if(o.head==='hat')headTop(g,S,0,-L*.35+hr*.3,hr*.9,kind,o);else{circ(g,0,-L*.35+hr*.3,hr);paint(g,o.head||C.orange,o,S);}return;}
+  if(o.style==='pill'){ell(g,0,s*.15,s*.3,s*.55);paint(g,o.body||C.cream,o,S);circ(g,0,-s*.2,s*.28);paint(g,C.orange,o,S);return;}
+  // legs/thighs towards the stove, feet beyond the bench edge
+  if(o.legs){[-1,1].forEach(sd=>{g.beginPath();g.roundRect(sd*s*.13-s*.09,s*.05,s*.18,s*.62,s*.09);paint(g,C.orange,o,S);});
+    if(o.towel){g.beginPath();g.roundRect(-s*.36,s*.02,s*.72,s*.36,s*.06);paint(g,C.cream,o,S);}}
+  // arms
+  if(o.arms){const up=o.arms==='up';[-1,1].forEach(sd=>{g.save();g.translate(sd*s*.34,-s*.05);g.rotate(sd*(up?-.6:.35));g.beginPath();g.roundRect(-s*.07,up?-s*.5:-s*.02,s*.14,s*.48,s*.07);paint(g,C.orange,o,S);g.restore();});}
+  // shoulders / torso
+  ell(g,0,-s*.05,s*.42,s*.24);paint(g,C.orange,o,S);
+  if(o.face)faceUp(g,S,0,-s*.12,s*.25,kind,o);else headTop(g,S,0,-s*.12,s*.24,kind,o);}
+
+function bench(g,S,o){const R=S*o.R,w=S*o.bw;
+  if(o.bench==='none')return;
+  const ring=()=>{g.beginPath();g.arc(0,0,R+w/2,0,Math.PI*2);g.arc(0,0,R-w/2,0,Math.PI*2,true);};
+  ring();g.fillStyle=o.benchCol||C.cream;g.fill('evenodd');
+  if(o.bench==='slats'){g.save();ring();g.clip('evenodd');const n=o.slats||56;g.strokeStyle=C.ink;g.lineWidth=Math.max(1,S*.006);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;g.beginPath();g.moveTo(Math.cos(a)*(R-w),Math.sin(a)*(R-w));g.lineTo(Math.cos(a)*(R+w),Math.sin(a)*(R+w));g.stroke();}g.restore();}
+  if(o.line){g.lineWidth=S*o.line;g.strokeStyle=C.ink;circ(g,0,0,R+w/2);g.stroke();circ(g,0,0,R-w/2);g.stroke();}}
+function stove(g,S,o){if(o.stove==='none')return;const r=S*(o.sr||.07);
+  if(o.stove==='dot'){circ(g,0,0,r);g.fillStyle=C.hot;g.fill();return;}
+  circ(g,0,0,r);paint(g,C.ink,o,S);seed=21;
+  const st=[[0,0,.38],[-.42,-.3,.3],[.42,-.3,.3],[-.45,.3,.28],[.42,.33,.3],[0,-.6,.26],[0,.6,.26]];
+  st.forEach(([x,y,q],k)=>{ell(g,x*r*.95,y*r*.95,q*r*1.1,q*r*.95,rnd()*3);g.fillStyle=[C.pink,C.cream,'#F4ADA8'][k%3];g.fill();});
+  if(o.glow){const gr=g.createRadialGradient(0,0,r*.5,0,0,r*2.4);gr.addColorStop(0,'rgba(255,97,48,.55)');gr.addColorStop(1,'rgba(255,97,48,0)');g.fillStyle=gr;circ(g,0,0,r*2.4);g.fill();}}
+function steam(g,S,o){if(!o.steam)return;const k=o.steam;[[0,-.02,.07],[-.06,.03,.055],[.06,.02,.055],[-.02,-.09,.05],[.05,-.07,.045],[-.07,-.06,.04]].slice(0,k==='big'?6:4).forEach(([x,y,r])=>{circ(g,x*S,y*S,r*S*(k==='big'?1.25:1));g.fillStyle=C.pink;g.fill();});}
+
+function mark(g,S,o){g.save();g.translate(S/2,S/2);if(o.rot)g.rotate(o.rot);
+  if(o.under!==false)bench(g,S,o);
+  if(o.glow)stove(g,S,{...o,stove:'none'});
+  const n=o.n||13,R=S*o.R;
+  if(o.hands){const hr=R-S*(o.hin||.005);g.strokeStyle=o.armCol||C.orange;g.lineCap='round';g.lineWidth=S*(o.aw||.03);
+    if(o.hands==='arcs'){for(let i=0;i<n;i++){const a0=i/n*Math.PI*2-Math.PI/2,a1=(i+1)/n*Math.PI*2-Math.PI/2,am=(a0+a1)/2,dip=S*(o.dip||.04);
+      g.beginPath();g.moveTo(Math.cos(a0)*R*.97,Math.sin(a0)*R*.97);g.quadraticCurveTo(Math.cos(am)*(R-dip)*1.0,Math.sin(am)*(R-dip),Math.cos(a1)*R*.97,Math.sin(a1)*R*.97);
+      if(o.line){g.save();g.lineWidth=S*(o.aw||.03)+S*o.line*2;g.strokeStyle=C.ink;g.stroke();g.restore();}g.stroke();
+      if(o.handDot){circ(g,Math.cos(am)*(R-dip*.5),Math.sin(am)*(R-dip*.5),S*(o.aw||.03)*.75);g.fillStyle=o.armCol||C.orange;g.fill();}}}
+    else if(o.hands==='up'){for(let i=0;i<n;i++){const a0=i/n*Math.PI*2-Math.PI/2,a1=(i+1)/n*Math.PI*2-Math.PI/2,am=(a0+a1)/2,out=S*(o.dip||.06);
+      g.beginPath();g.moveTo(Math.cos(a0)*R*.99,Math.sin(a0)*R*.99);g.lineTo(Math.cos(am)*(R+out),Math.sin(am)*(R+out));g.lineTo(Math.cos(a1)*R*.99,Math.sin(a1)*R*.99);
+      if(o.line){g.save();g.lineWidth=S*(o.aw||.03)+S*o.line*2;g.strokeStyle=C.ink;g.stroke();g.restore();}g.stroke();}}
+    else{circ(g,0,0,hr);if(o.line){g.save();g.lineWidth=S*(o.aw||.03)+S*o.line*2;g.strokeStyle=C.ink;g.stroke();g.restore();}g.stroke();}}
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;g.save();g.rotate(a);g.translate(0,-R);person(g,S,o,i);g.restore();}
+  stove(g,S,o);steam(g,S,o);g.restore();}
+
+const base={R:.31,bw:.1,ps:.16,bench:'slats',stove:'stones',legs:true,arms:'rest',towel:true,line:0,hats:true,n:13};
+const V=[
+ ['1 heads only',          'steam',{style:'head',ps:.15,legs:false,stove:'dot',hats:false}],
+ ['2 heads + hats',        'steam',{style:'head',ps:.15,stove:'dot'}],
+ ['3 shoulders + heads',   'steam',{legs:false,arms:false,stove:'dot'}],
+ ['4 seated, flat',        'steam',{}],
+ ['5 seated, ink line',    'steam',{line:.005}],
+ ['6 faces up',            'steam',{face:true,legs:true}],
+ ['7 faces up, ink',       'steam',{face:true,line:.005}],
+ ['8 arms up (löyly)',     'steam',{arms:'up',towel:true}],
+ ['9 + steam cloud',       'steam',{steam:'big',line:.005}],
+ ['10 + stove glow',       'night',{glow:true,line:.004}],
+ ['11 9 people chunky',    'steam',{n:9,ps:.21,R:.3,bw:.12}],
+ ['12 7 people, favicon',  'steam',{n:7,ps:.26,R:.29,bw:.14,slats:28,stove:'dot',towel:false,hats:false,legs:false,arms:false}],
+ ['13 no bench',           'steam',{bench:'none',line:.005}],
+ ['14 holding hands',      'steam',{hands:true,arms:false,bench:'none',stove:'dot'}],
+ ['15 pills (abstract)',   'steam',{style:'pill',ps:.18,stove:'dot',bench:'plain',benchCol:'rgba(251,239,220,.18)'}],
+ ['16 plain bench',        'steam',{bench:'plain',line:.005}],
+ ['17 cream ground',       'cream',{line:.005}],
+ ['18 pink ground',        'pink', {line:.005,steam:'small'}],
+ ['19 flat green',         'flat', {line:.005}],
+ ['20 ink only on cream',  'cream',{line:.006,mono:true}],
+];
+const V2=[
+ // --- from 6: faces looking up
+ ['6a 13 faces, no bench',      'steam',{style:'face',fr:.5,ps:.15,bench:'none',stove:'stones',hats:true}],
+ ['6b 9 big faces',             'steam',{style:'face',n:9,fr:.55,ps:.19,R:.3,bench:'none',stove:'dot',hats:true}],
+ ['6c 7 faces, favicon',        'steam',{style:'face',n:7,fr:.6,ps:.23,R:.28,bench:'none',stove:'dot',hats:false}],
+ ['6d faces + shoulders',       'steam',{style:'face',shoulders:true,fr:.42,ps:.17,bench:'plain',bw:.09,stove:'stones',hats:true}],
+ ['6e faces on slat bench',     'steam',{style:'face',fr:.48,ps:.16,bench:'slats',bw:.1,stove:'dot',hats:true}],
+ ['6f faces + steam cloud',     'steam',{style:'face',n:11,fr:.52,ps:.17,bench:'none',stove:'none',steam:'big',hats:true}],
+ ['6g faces, ink line',         'steam',{style:'face',n:11,fr:.5,ps:.17,bench:'none',line:.006,stove:'stones',hats:true}],
+ ['6h faces on cream',          'cream',{style:'face',n:11,fr:.5,ps:.17,bench:'none',line:.006,stove:'dot',hats:true}],
+ // --- from 14: holding hands
+ ['14a hands, scalloped',       'steam',{hands:'arcs',dip:.05,aw:.026,arms:false,legs:false,bench:'none',stove:'dot',towel:false}],
+ ['14b hands, 9 people',        'steam',{n:9,ps:.2,R:.3,hands:'arcs',dip:.06,aw:.034,arms:false,legs:false,bench:'none',stove:'dot',towel:false}],
+ ['14c hands + faces up',       'steam',{style:'face',n:11,fr:.45,ps:.17,hands:'arcs',dip:.05,aw:.026,bench:'none',stove:'stones',hats:true}],
+ ['14d hands up (löyly)',       'steam',{n:11,ps:.17,hands:'up',dip:.08,aw:.022,arms:false,legs:true,towel:true,bench:'none',stove:'stones',hats:true}],
+ ['14e hands, 7 favicon',       'steam',{n:7,ps:.25,R:.28,hands:'arcs',dip:.06,aw:.045,arms:false,legs:false,bench:'none',stove:'dot',towel:false,hats:false}],
+ ['14f hands, ink line',        'steam',{n:11,ps:.18,hands:'arcs',dip:.05,aw:.028,line:.005,arms:false,legs:true,towel:true,bench:'none',stove:'stones',hats:true}],
+ ['14g hands + glow',           'night',{n:11,ps:.18,hands:'arcs',dip:.05,aw:.028,arms:false,legs:true,towel:true,bench:'none',stove:'stones',glow:true,hats:true}],
+ ['14h hands on pink',          'pink', {n:9,ps:.2,R:.3,hands:'arcs',dip:.06,aw:.034,line:.005,arms:false,legs:false,bench:'none',stove:'dot',towel:false,armCol:C.orange}],
+ // --- from 15: pills
+ ['15a pills, dark hair',       'steam',{style:'pill2',head:C.ink,ps:.2,stove:'dot',bench:'none'}],
+ ['15b pills, towel band',      'steam',{style:'pill2',head:C.orange,towelBand:true,body:C.orange,bandCol:C.cream,ps:.2,stove:'dot',bench:'none'}],
+ ['15c pills with hats',        'steam',{style:'pill2',head:'hat',ps:.2,stove:'stones',bench:'none',hats:true}],
+ ['15d pills, faces up',        'steam',{style:'pill2',head:'face',hr:1.05,ps:.2,stove:'stones',bench:'none',hats:true}],
+ ['15e 8 chunky pills',         'steam',{style:'pill2',n:8,head:C.orange,ps:.27,pw:.32,pl:.62,R:.28,stove:'dot',bench:'none'}],
+ ['15f pills touching (sun)',   'steam',{style:'pill2',n:16,head:C.orange,ps:.17,pw:.36,pl:.7,R:.3,stove:'dot',bench:'none'}],
+ ['15g pills + steam',          'steam',{style:'pill2',n:11,head:C.orange,ps:.2,stove:'none',steam:'big',bench:'none'}],
+ ['15h pills, ink on cream',    'cream',{style:'pill2',n:11,head:C.orange,body:C.cream,line:.006,ps:.2,stove:'dot',bench:'none'}],
+];
+if(location.hash==='#r2')V.splice(0,V.length,...V2);
+function tile(i,S,{circle=false}={}){const [nm,b,op]=V[i];const o={...base,...op};const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+  if(circle){g.beginPath();g.arc(S/2,S/2,S/2,0,7);g.clip();}bg(g,S,b);grain(g,S);
+  if(o.mono){const sv={...C};Object.assign(C,{orange:C.cream,hot:C.ink,pink:C.cream,cream:C.cream});mark(g,S,o);Object.assign(C,sv);}else mark(g,S,o);return c;}
+window.V=V;window.render=(i,S,circle)=>tile(i,S,{circle}).toDataURL('image/png');
+async function sheet(){await document.fonts.load('400 100px Anton');const cols=location.hash==='#r2'?8:5,cell=300,rows=Math.ceil(V.length/cols);
+  const c=document.createElement('canvas');c.width=cols*cell+20;c.height=rows*cell+20;const g=c.getContext('2d');g.fillStyle='#1a1a1a';g.fillRect(0,0,c.width,c.height);
+  V.forEach((v,i)=>{const x=20+(i%cols)*cell,y=20+Math.floor(i/cols)*cell;g.drawImage(tile(i,1024,{circle:true}),x,y,220,220);
+    g.drawImage(tile(i,32),x+230,y+20,32,32);g.drawImage(tile(i,16),x+230,y+66,16,16);g.drawImage(tile(i,180),x+228,y+96,48,48);
+    g.fillStyle='#ddd';g.font='500 13px "DM Mono"';g.fillText(v[0],x,y+244);});
+  document.body.appendChild(c);window.__sheet=c.toDataURL('image/png');}
+sheet();
+</script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SFP ring mark — variations</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#1a1a1a;color:#ddd;font:13px "DM Mono",monospace}</style></head><body>
+<script>
+/* Ring mark = the round bench seen from above (slats) around the stove (centre). Variations on one base. */
+const C={green:'#0D3F2A',deep:'#062217',sage:'#7c8f6f',pink:'#F8B9B5',cream:'#FBEFDC',orange:'#FF6130',ink:'#1E1918'};
+const BG={
+  steam:{stops:[[0,C.deep],[.38,C.green],[.78,C.sage],[1,C.pink]]},          // the reference
+  night:{stops:[[0,C.deep],[.55,C.green],[1,'#165a3d']]},
+  glow:{stops:[[0,'#7a2a12'],[.18,'#2b2a17'],[.42,C.deep],[.75,C.green],[1,C.sage]]},
+  flat:{stops:[[0,C.green],[1,C.green]]},
+  cream:{stops:[[0,C.cream],[.7,C.cream],[1,'#f3d9c6']]},
+  pink:{stops:[[0,'#FBD6D1'],[.6,C.pink],[1,'#F4A39D']]},
+  heat:{stops:[[0,'#FF8a5c'],[.6,C.orange],[1,'#e2491e']]},
+};
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function bg(g,S,b){const r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.72);BG[b].stops.forEach(([o,c])=>r.addColorStop(o,c));g.fillStyle=r;g.fillRect(0,0,S,S);}
+function grain(g,S,amt=46){if(S<=64)return;const id=g.getImageData(0,0,S,S),d=id.data;seed=9;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*amt;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);}
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
+function no1(g,S,s,col,y0=0){g.fillStyle=col;g.font=`400 ${s}px Anton`;const nw=g.measureText('N').width;g.font=`400 ${s*.5}px Anton`;const ow=g.measureText('O').width;g.font=`400 ${s}px Anton`;const w1=g.measureText('1').width;
+  const tw=nw+ow+w1+s*.1,x=-tw/2,y=y0+s*.36;g.fillText('N',x,y);g.font=`400 ${s*.5}px Anton`;g.fillText('O',x+nw+s*.03,y-s*.36);g.fillRect(x+nw+s*.03,y-s*.27,ow,s*.08);g.font=`400 ${s}px Anton`;g.fillText('1',x+nw+ow+s*.08,y);}
+
+/* centres (drawn at origin) */
+const CEN={
+  dot:(g,S,o)=>dot(g,0,0,S*(o.cr||.075),o.acc),
+  big:(g,S,o)=>dot(g,0,0,S*.13,o.acc),
+  glow:(g,S,o)=>{const r=g.createRadialGradient(0,0,0,0,0,S*.22);r.addColorStop(0,'rgba(255,97,48,.85)');r.addColorStop(1,'rgba(255,97,48,0)');g.fillStyle=r;g.beginPath();g.arc(0,0,S*.22,0,7);g.fill();dot(g,0,0,S*.07,o.acc);},
+  halo:(g,S,o)=>{dot(g,0,0,S*.13,C.pink);dot(g,0,0,S*.075,o.acc);},
+  rings:(g,S,o)=>{g.strokeStyle=o.acc;g.lineWidth=S*.018;[.05,.1,.15].forEach(r=>{g.beginPath();g.arc(0,0,S*r,0,7);g.stroke();});dot(g,0,0,S*.025,o.acc);},
+  square:(g,S,o)=>{g.fillStyle=o.acc;g.beginPath();g.roundRect(-S*.075,-S*.075,S*.15,S*.15,S*.015);g.fill();dot(g,S*.035,-S*.035,S*.02,o.col);},
+  stones:(g,S,o)=>{seed=21;dot(g,0,0,S*.12,C.ink);[[0,0,.04],[-.045,-.035,.032],[.045,-.035,.034],[-.05,.03,.03],[.045,.04,.032],[0,-.065,.026],[0,.068,.028]].forEach(([x,y,r],i)=>{g.fillStyle=[C.pink,C.cream,'#F4ADA8'][i%3];g.beginPath();g.ellipse(x*S,y*S,r*S*1.1,r*S*.95,rnd()*3,0,7);g.fill();});},
+  flame:(g,S,o)=>{const t=(w,h,c,dx=0)=>{g.fillStyle=c;g.beginPath();g.moveTo(dx-w,h*.35);g.bezierCurveTo(dx-w*1.1,-h*.1,dx-w*.2,-h*.25,dx,-h*.65);g.bezierCurveTo(dx+w*.25,-h*.27,dx+w*1.1,-h*.1,dx+w,h*.35);g.closePath();g.fill();};
+    t(S*.075,S*.26,o.acc);t(S*.045,S*.15,C.pink);t(S*.022,S*.08,C.cream);},
+  cloud:(g,S,o)=>{[[0,-.02,.06],[-.055,.02,.045],[.055,.02,.045],[-.025,.04,.04],[.025,.045,.04]].forEach(([x,y,r])=>dot(g,x*S,y*S,r*S,C.pink));},
+  no1:(g,S,o)=>no1(g,S,S*.2,o.col),
+  no1o:(g,S,o)=>no1(g,S,S*.2,o.acc),
+  sun:(g,S,o)=>{dot(g,0,0,S*.06,o.acc);g.strokeStyle=o.acc;g.lineWidth=S*.014;for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.moveTo(Math.cos(a)*S*.09,Math.sin(a)*S*.09);g.lineTo(Math.cos(a)*S*.13,Math.sin(a)*S*.13);g.stroke();}},
+  steam:(g,S,o)=>{dot(g,0,S*.03,S*.06,o.acc);[[.0,-.07,.035],[.03,-.12,.028],[-.01,-.165,.022]].forEach(([x,y,r])=>dot(g,x*S,y*S,r*S,C.pink));},
+  none:()=>{},
+};
+
+/* the ring itself */
+function ring(g,S,o){const n=o.n||28,R=S*(o.R||.3),len=S*(o.len||.085),wid=S*(o.wid||.044);g.save();g.translate(S/2,S/2);
+  const tiers=o.tiers||[[1,0]];
+  tiers.forEach(([k,off],ti)=>{const Rt=R*k,lt=len*(ti?.85:1);for(let i=0;i<n;i++){
+    const a=(i+off)/n*Math.PI*2;if(o.gap&&Math.abs(((a/Math.PI/2*n+n/2)%n)-n/2)<o.gap/2)continue; // gap at top
+    g.save();g.rotate(a+(o.twist||0));g.fillStyle=(o.accIdx&&o.accIdx.includes(i))?o.acc:(o.slat||o.col);
+    let L=lt;if(o.eq){seed=50+i;L=lt*(.45+rnd()*1.1);}
+    const w=wid*(ti?.85:1);
+    if(o.shape==='wedge'){const a2=Math.PI/n*.78,r0=Rt-L/2,r1=Rt+L/2;g.beginPath();g.moveTo(Math.sin(-a2)*r0,-Math.cos(a2)*r0);g.lineTo(Math.sin(-a2)*r1,-Math.cos(a2)*r1);g.lineTo(Math.sin(a2)*r1,-Math.cos(a2)*r1);g.lineTo(Math.sin(a2)*r0,-Math.cos(a2)*r0);g.closePath();g.fill();}
+    else if(o.shape==='pill'){g.beginPath();g.roundRect(-w/2,-Rt-L/2,w,L,w/2);g.fill();}
+    else if(o.shape==='dot'){g.beginPath();g.arc(0,-Rt,w*.75,0,7);g.fill();}
+    else if(o.shape==='head'){g.beginPath();g.arc(0,-Rt-L*.15,w*.9,0,7);g.fill();g.beginPath();g.ellipse(0,-Rt+L*.35,w*1.1,w*.6,0,0,7);g.fill();}
+    else if(o.shape==='ray'){g.fillRect(-w*.25,-Rt-L*1.6,w*.5,L*2.6);}
+    else if(o.eq){g.fillRect(-w/2,-Rt-L+len/2,w,L);}
+    else g.fillRect(-w/2,-Rt-L/2,w,L);
+    g.restore();}});
+  if(o.people){seed=77;for(let i=0;i<o.people;i++){const a=i/o.people*Math.PI*2+.12;const r=R+len*.95;dot(g,Math.sin(a)*r,-Math.cos(a)*r,S*.028,[C.pink,C.orange,C.cream][i%3]);}}
+  if(o.text){g.fillStyle=o.col;g.font=`400 ${S*.052}px Anton`;g.textAlign='center';const txt=o.text,rr=R+len/2+S*.07;const step=Math.PI*2/txt.length;
+    for(let i=0;i<txt.length;i++){g.save();g.rotate(i*step);g.fillText(txt[i],0,-rr);g.restore();}g.textAlign='left';}
+  CEN[o.c||'dot'](g,S,o);g.restore();}
+
+/* variants: [name, bg, opts] — col = slat colour, acc = centre colour */
+const base={col:C.cream,acc:C.orange};
+const V=[
+ ['A ref · 28',            'steam',{}],
+ ['B 16 chunky',           'steam',{n:16,wid:.075,len:.1}],
+ ['C 40 fine',             'steam',{n:40,wid:.028}],
+ ['D 72 ticks',            'steam',{n:72,wid:.012,len:.07}],
+ ['E wedge planks',        'steam',{n:24,shape:'wedge',len:.1}],
+ ['F pills',               'steam',{n:24,shape:'pill',wid:.05,len:.1}],
+ ['G 13 bathers (dots)',   'steam',{n:13,shape:'dot',wid:.075}],
+ ['H 13 bathers (heads)',  'steam',{n:13,shape:'head',wid:.045,len:.11}],
+ ['I two tiers',           'steam',{n:28,tiers:[[1.12,0],[.8,.5]],len:.07,wid:.034}],
+ ['J door gap',            'steam',{n:28,gap:3}],
+ ['K band / sound',        'steam',{n:40,wid:.026,eq:1,len:.12}],
+ ['L sun rays',            'steam',{n:36,shape:'ray',wid:.03,len:.06,R:.27}],
+ ['M twisted (steam whirl)','steam',{n:24,twist:.45,len:.1}],
+ ['N one hot slat',        'steam',{accIdx:[0]}],
+ ['O ring + people',       'steam',{n:28,people:13,len:.07}],
+ ['P text ring',           'steam',{n:36,R:.25,len:.07,wid:.03,text:'SAUNA FESTIVAL · PORTUGAL · 2027 · '}],
+ ['Q glow centre',         'glow', {c:'glow'}],
+ ['R big stove',           'steam',{c:'big'}],
+ ['S pink halo',           'steam',{c:'halo'}],
+ ['T heat rings',          'steam',{c:'rings'}],
+ ['U square stove',        'steam',{c:'square'}],
+ ['V stones centre',       'steam',{c:'stones'}],
+ ['W flame centre',        'steam',{c:'flame'}],
+ ['X steam rising',        'steam',{c:'steam'}],
+ ['Y cloud centre',        'steam',{c:'cloud'}],
+ ['Z №1 centre',           'steam',{c:'no1o',R:.32}],
+ ['a sun centre',          'steam',{c:'sun'}],
+ ['b pink slats',          'steam',{slat:C.pink}],
+ ['c night (no pink)',     'night',{}],
+ ['d flat green',          'flat', {}],
+ ['e cream ground',        'cream',{col:C.green,acc:C.orange}],
+ ['f pink ground',         'pink', {col:C.green,acc:C.orange}],
+ ['g orange ground',       'heat', {col:C.green,acc:C.cream}],
+ ['h cream / ink',         'cream',{col:C.ink,acc:C.orange}],
+ ['i pink / orange slats', 'pink', {col:C.orange,acc:C.green}],
+];
+function tile(i,S,{circle=false}={}){const [nm,b,op]=V[i];const o={...base,...op};const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+  if(circle){g.beginPath();g.arc(S/2,S/2,S/2,0,7);g.clip();}bg(g,S,b);grain(g,S);ring(g,S,o);return c;}
+window.V=V;window.render=(i,S,circle)=>tile(i,S,{circle}).toDataURL('image/png');
+async function sheet(){await document.fonts.load('400 100px Anton');const cols=7,cell=230,rows=Math.ceil(V.length/cols);
+  const c=document.createElement('canvas');c.width=cols*cell+20;c.height=rows*cell+20;const g=c.getContext('2d');g.fillStyle='#1a1a1a';g.fillRect(0,0,c.width,c.height);
+  V.forEach((v,i)=>{const x=20+(i%cols)*cell,y=20+Math.floor(i/cols)*cell;g.drawImage(tile(i,512,{circle:true}),x,y,160,160);
+    g.drawImage(tile(i,32),x+170,y+20,32,32);g.drawImage(tile(i,16),x+170,y+66,16,16);g.drawImage(tile(i,180),x+168,y+96,44,44);
+    g.fillStyle='#ddd';g.font='500 13px "DM Mono"';g.fillText(v[0],x,y+182);});
+  document.body.appendChild(c);window.__sheet=c.toDataURL('image/png');}
+sheet();
+</script></body></html>
