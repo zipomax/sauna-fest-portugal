@@ -3827,8 +3827,8 @@ window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fet
   const T=$('temp'),Tb=T&&T.querySelector('b'),plunge=document.getElementById('practical'),tk=document.querySelector('#tickets .ticket'),fin=document.getElementById('finale');
   let q=0;const upd=()=>{q=0;if(!site)return;const m=site.scrollHeight-site.clientHeight,p=m>0?site.scrollTop/m:0;
     const pr=plunge?plunge.getBoundingClientRect():null,cold=pr&&pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5;
-    const t=cold?12:Math.round(20+72*Math.min(1,p/.78));
-    if(T){T.classList.toggle('cold',cold);T.style.setProperty('--t',Math.max(6,Math.min(100,(t-10)/85*100))+'%');Tb.textContent=t+'°';}
+    const t=cold?12:Math.round(20+80*Math.min(1,p/.78));
+    if(T){T.classList.toggle('cold',cold);T.style.setProperty('--t',Math.max(6,Math.min(100,(t-10)/90*100))+'%');Tb.textContent=t+'°';}
     const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;};
     const open=$('rsvp')&&!$('rsvp').hidden;
     bar.classList.toggle('on',document.body.classList.contains('navon')&&!vis(tk)&&!vis(fin)&&!open);};
