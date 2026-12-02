@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=DM+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Festival","name":"Sauna Festival Portugal 2027","description":"Portugal's first ever Sauna Festival. A celebration of sauna culture in all its forms.","startDate":"2027-04-15","endDate":"2027-04-19","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Serra Vida","address":{"@type":"PostalAddress","addressRegion":"Portalegre","addressCountry":"PT"}},"image":["https://saunafest.pt/og.jpg"],"offers":{"@type":"Offer","price":"350","priceCurrency":"EUR","availability":"https://schema.org/PreOrder","url":"https://saunafest.pt/#tickets"},"maximumAttendeeCapacity":120}</script>
 <noscript><style>#arrive,#loading{display:none!important}#site{position:static!important;opacity:1!important;visibility:visible!important}</style></noscript>
-<script>window.SFP_LOOP_BASE='loops/';window.SFP_MAILTO='hello@studiomax.design';window.SFP_QUIET=true;</script>
+<script>window.SFP_LOOP_BASE='loops/';window.SFP_MAILTO='info@saunafest.pt';</script>
 </head>
 <body>
 <style>
@@ -299,6 +299,7 @@ button,select,input{font:inherit}
 #finale .cta{justify-content:center}
 .foot{margin-top:clamp(80px,10vw,140px);padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.06em;color:var(--soft)}
 .foot .btn{font-size:11px}
+.foot .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.foot .credit a:hover{color:var(--cream)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cap::before{animation:none}}
@@ -885,6 +886,7 @@ main.page{overflow-x:clip}
   <div id="who" role="tooltip" hidden><div class="pics"><div class="vig sq" data-vig="face" aria-hidden="true"><i></i></div><img class="mini" alt=""></div><h4></h4><p class="sub"></p><p class="d"></p></div>
   <footer class="foot">
     <span>© 2026 Serra Vida Sauna Gathering. All rights reserved.</span>
+    <span class="credit">Imagined &amp; created by <a href="https://studiomax.design" target="_blank" rel="noopener">Studio MAX</a></span>
     <button class="btn" type="button" id="bBackUp">Back to the sauna ↑</button>
   </footer>
   </div>
@@ -3734,7 +3736,7 @@ const guitar=(()=>{let ctx=null,out=null,pbus=null,mbus=null,on=false,next=0,ste
   function mixLoops(){if(!loops||!lsrc.length)return;const now=ctx.currentTime,b=aB+(now-aT)*BPM/60,barT=aT+(Math.ceil(b+.05)-aB)*60/BPM;
     const ncl=W.people.filter(q=>q.clapping).length;
     const has=(n,f)=>{const q=byName(n);return q&&q[f]&&!q.carrying?1:0;};
-    const want={guitar:has('Kiko','hasGuitar'),drum:has('Hugo','hasDrum'),mpc:has('Manel','hasMPC'),clap:ncl?.45+.55*Math.min(1,ncl/4):0};
+    const want=window.SFP_NOGL?{guitar:1,drum:1,mpc:1,clap:.6}:{guitar:has('Kiko','hasGuitar'),drum:has('Hugo','hasDrum'),mpc:has('Manel','hasMPC'),clap:ncl?.45+.55*Math.min(1,ncl/4):0};
     for(const n of STEMS){const v=want[n];if(lastWant[n]===v)continue;const g=loops[n].g.gain;g.cancelScheduledValues(now);
       // a new instrument comes in on the next beat (stems all run in sync underneath); anything leaving or a change in clappers just fades
       if(lastWant[n]===undefined)g.setValueAtTime(0,now);
@@ -3809,7 +3811,7 @@ window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fet
 /* ================= v3 behaviour ================= */
 (()=>{const $=id=>document.getElementById(id),site=$('site'),nav=$('nav');
   // no WebGL or no three.js: open the information straight away
-  if(window.SFP_NOGL){document.body.classList.add('nogl','onsite','navon');['arrive','loading'].forEach(k=>{const e=$(k);if(e)e.remove();});
+  if(window.SFP_NOGL){document.body.classList.add('nogl','onsite','navon');{const bs=$('bSound');if(bs)bs.setAttribute('aria-pressed','false');}['arrive','loading'].forEach(k=>{const e=$(k);if(e)e.remove();});
     if(site){site.inert=false;site.classList.add('open');}if(nav)nav.inert=false;}
   else{const B=$('bEnter'),A=$('arrive'),t0=performance.now(),MIN=matchMedia('(prefers-reduced-motion: reduce)').matches?1400:4200;
     const em=A&&A.querySelector('.heat em'),bar=A&&A.querySelector('.heat b');let done=false;
