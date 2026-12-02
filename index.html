@@ -3310,7 +3310,13 @@ const sDay=stage('day',{bg:0xF8C3B0,h:5.0,v:{az:.3,el:.5,target:new T3.Vector3(.
       if(this.arr!==undefined&&this.arr<1){this.arr+=dt/.45;blend(T,this.from,this.arr);}this.last=num(T);return f;});
     p.root.position.set(PLAN[0][i][0],PLAN[0][i][1],PLAN[0][i][2]);p.root.rotation.y=PLAN[0][i][3];return p;});
   makeGuitar(S.crew[1]);S.crew[1].guitarObj.visible=false;inkify(S.crew[1].guitarObj,S.crew[1]);
-  S.beers=[S.crew[2],S.crew[5]].map(p=>{const b=bottle(p.Rr.wr);inkify(b,p);b.visible=false;return b;});
+  S.beers=[S.crew[2],S.crew[5]].map(p=>{const b=new T3.Group();b.position.set(0,-.1,.06);p.Rr.wr.add(b);
+    add(b,new T3.CylinderGeometry(.07,.062,.17,18),0xF2A93B,{});                                  // the beer through the glass
+    add(b,new T3.CylinderGeometry(.074,.072,.05,18),COL.cream,{p:[0,.1,0]});                         // foam head
+    for(let k=0;k<5;k++)oadd(b,SPH,COL.cream,{p:[.045*Math.cos(k*1.3),.125,.045*Math.sin(k*1.3)],s:[.035,.025,.035]});
+    add(b,new T3.TorusGeometry(.045,.014,8,16,Math.PI).rotateZ(-Math.PI/2),0xF7D3BE,{p:[.07,0,0]});   // handle
+    inkify(b,p);b.visible=false;b.who=p;return b;});
+  const bQ=new T3.Quaternion(),bQ2=new T3.Quaternion(),bE=new T3.Euler();
   {const d=oadd(P[4],new T3.CylinderGeometry(.13,.09,.36,16),0xC8613A,{p:[1.8,-.12,2.06]});oadd(P[4],new T3.CircleGeometry(.125,16).rotateX(-Math.PI/2),COL.cream,{p:[1.8,.065,2.06]});}
   {const D=S.crew[5],w=new T3.Group();w.position.set(0,-.06,0);D.Rr.wr.add(w);add(w,capsule(.018,.2),COL.hat);for(let k=0;k<4;k++)oadd(w,SPH,0x5E8C3A,{p:[rr(-.03,.03),-.3-k*.03,rr(-.03,.03)],s:[.07,.13,.06]});inkify(w,D);w.visible=false;S.whisk=w;}
   // the order people leave in: whoever is closest to the next place goes first, with a little breath between them
@@ -3335,6 +3341,9 @@ const sDay=stage('day',{bg:0xF8C3B0,h:5.0,v:{az:.3,el:.5,target:new T3.Vector3(.
   S.since=0;S.auto=true;
   const tmp=C(0);
   S.step=dt=>{S.since+=dt;
+    for(const b of S.beers)if(b.visible){const p=b.who,i=S.crew.indexOf(p),u=(W.t*.17+i*.37)%1,k=sstep(.5,.62,u)*(1-sstep(.78,.9,u));   // same sip timing as the beer pose
+      p.Rr.wr.getWorldQuaternion(bQ);bE.set(0,p.root.rotation.y,0);bQ2.setFromEuler(bE);bE.set(-1.1*k,0,0);bQ2.multiply(new T3.Quaternion().setFromEuler(bE));
+      b.quaternion.copy(bQ.invert().multiply(bQ2));}
     if(S.auto&&S.since>S.dwell)S.go((S.slot+1)%6);
     const kk=1-Math.exp(-dt*1.6);S.sky.lerp(SKY[S.slot],kk);S.light.lerp(LIGHT[S.slot],kk);S.bg=S.sky.getHex();
     for(const o of OWN)o.m.color.copy(o.c).multiply(S.light);
