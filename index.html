@@ -3801,9 +3801,12 @@ let musicWanted=true;
     if(!window.SFP_QUIET){musicWanted=true;guitar.start();$('bSound').setAttribute('aria-pressed','true');}else $('bSound').setAttribute('aria-pressed','false');
     bandReset(false);W.bandNext=W.t;W.fastGrab=true;say('Kiko gets comfortable and reaches for his guitar…');
     setTimeout(()=>A.remove(),2100);};})();
-$('bSound').onclick=e=>{e.stopPropagation();const b=$('bSound');if(guitar.on||musicWanted&&!guitar.started){musicWanted=false;guitar.stop();b.setAttribute('aria-pressed','false');}else{musicWanted=true;guitar.start();b.setAttribute('aria-pressed','true');}};
-const firstGesture=()=>{['pointerdown','keydown','touchstart','wheel'].forEach(k=>removeEventListener(k,firstGesture,true));};
-['pointerdown','keydown','touchstart','wheel'].forEach(k=>addEventListener(k,firstGesture,true));
+$('bSound').onclick=e=>{e.stopPropagation();const b=$('bSound');if((guitar.on&&guitar.state&&guitar.state[0]==='running')||musicWanted&&!guitar.started){musicWanted=false;guitar.stop();b.setAttribute('aria-pressed','false');}else{musicWanted=true;guitar.start();b.setAttribute('aria-pressed','true');}};
+const GEV=['pointerdown','pointerup','keydown','touchend','click'];
+const firstGesture=e=>{if(!e.isTrusted||!musicWanted)return;const ua=navigator.userActivation;if(ua&&!ua.isActive)return;
+  if(e.target&&e.target.closest&&e.target.closest('#bSound,#bNavSound'))return;
+  guitar.start();$('bSound').setAttribute('aria-pressed','true');GEV.forEach(k=>removeEventListener(k,firstGesture,true));};
+GEV.forEach(k=>addEventListener(k,firstGesture,true));
 
 window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fetchTrip,bandReset,mpcProp,putAway,W,view,goal,select,loyly,focusOn,byName,setStyle,STYLES,stokeTrip,story,resetStory,guitar};
 })();
