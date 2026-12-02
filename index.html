@@ -284,6 +284,7 @@ button,select,input{font:inherit}
 .page .quote{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.8vw,68px);line-height:1.04;letter-spacing:-.02em;max-width:21ch;margin:0;color:var(--cream);text-wrap:balance}
 .page .quote em{color:var(--pink);font-style:italic}
 .page .quote.s{font-size:clamp(26px,3.2vw,44px);max-width:26ch}
+#finale .byeq{margin:0 auto 10px;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(26px,3.6vw,50px);line-height:1.08;letter-spacing:-.02em;max-width:22ch;color:var(--cream);text-wrap:balance}#finale .byeq em{color:var(--pink);font-style:italic}#byeQuote .w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}#byeQuote .w.on,#byeQuote.all .w,.nogl #byeQuote .w{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){#byeQuote .w{opacity:1;transform:none;transition:none}}
 .map{margin:72px 0 0;background:#0A3322;border-radius:22px;padding:clamp(12px,3vw,40px)}
 .map img{width:100%;display:block}
 .map{background:transparent!important;overflow:hidden;position:relative}.map .vig{overflow:visible!important}.map .vig>i{box-shadow:0 0 0 3000px #0A3322}.map figcaption{position:relative;z-index:1}
@@ -581,6 +582,8 @@ main.page{overflow-x:clip}
 #idea .gal figure.big{cursor:default;z-index:1}
 #idea .gal figure:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 @media (max-width:700px){#idea .gal{grid-template-columns:repeat(3,1fr);grid-auto-rows:27vw;gap:8px}#idea .gal figure{border-radius:12px}}
+#idea .gal{display:block;columns:3;column-gap:12px;aspect-ratio:auto}#idea .gal figure{position:relative;break-inside:avoid;margin:0 0 12px;border-radius:14px;overflow:hidden;background:#0A3322;cursor:zoom-in}#idea .gal img{width:100%;height:auto;object-fit:initial;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}#idea .gal figure:hover img{transform:scale(1.03)}@media (max-width:700px){#idea .gal{columns:2;column-gap:8px}#idea .gal figure{margin-bottom:8px;border-radius:10px}}
+#lbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(6,26,17,.94);opacity:0;pointer-events:none;transition:opacity .35s ease}#lbox.on{opacity:1;pointer-events:auto}#lbox img{max-width:94vw;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}#lbox p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;color:var(--cream);font:500 13px/1.4 var(--mono);letter-spacing:.04em;padding:0 60px}#lbox button{position:absolute;border:0;background:rgba(251,239,220,.12);color:var(--cream);width:48px;height:48px;border-radius:50%;font:400 24px/1 var(--mono);cursor:pointer}#lbox button:hover{background:rgba(251,239,220,.25)}#lbox .x{top:16px;right:16px}#lbox .pv{left:16px;top:50%;margin-top:-24px}#lbox .nx{right:16px;top:50%;margin-top:-24px}
 /* 5 · scenes that need more room than their column: the box bleeds past it (the view grows with it) */
 #idea [data-vig=dance]{width:132%;max-width:none;margin:-26% -16% -6%}
 #village [data-vig=walk]{width:150%;max-width:none;margin:-34% -25% -16%}
@@ -649,7 +652,7 @@ main.page{overflow-x:clip}
         </div>
       </div>
     </div>
-    <div class="real rv"><p class="eyebrow">Serra Vida</p><div class="gal" id="gal"><figure><img src="photos/sv5/pool.jpg" alt="The pool on the wooden deck, oaks and the stone wall behind" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/dome.jpg" alt="The gathering dome with its wooden doors open" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-sauna.jpg" alt="The round wood-fired sauna among the olive trees" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/glamping.jpg" alt="Glamping tents among the cactus and agave" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/river-path.jpg" alt="A mossy path along the river" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/house.jpg" alt="The stone house with its terrace and garden" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-stove.jpg" alt="Inside the sauna: the stove glowing under the round bench" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/mill.jpg" alt="The whitewashed mill house down a stone path" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/signpost.jpg" alt="A wooden signpost by the olive tree" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-dog.jpg" alt="Daniel's dog trotting past the pool" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/forest.jpg" alt="Mossy rocks in the cork oak forest" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/ganesha.jpg" alt="A stone Ganesha on the garden wall" loading="lazy" decoding="async"></figure><figure><img src="photos/sv-valley.jpg" alt="Serra Vida from above, the São Mamede hills behind" loading="lazy" decoding="async"></figure></div></div>
+    <div class="real rv"><p class="eyebrow">Serra Vida</p><div class="gal" id="gal"><figure><img src="photos/sv5/pool.jpg" alt="The pool on the wooden deck, oaks and the stone wall behind" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-sunlight.jpg" alt="The round sauna in the late sun among the olive trees" width="1400" height="934" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/glamping.jpg" alt="Glamping tents among the cactus and agave" width="934" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv-valley.jpg" alt="Serra Vida from above, the São Mamede hills behind" width="1600" height="1000" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-buckets.jpg" alt="Carrying water buckets down the stone steps to the sauna" width="934" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/dome.jpg" alt="The gathering dome with its wooden doors open" width="1400" height="1050" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-inside.jpg" alt="Inside the round sauna: the stove in the middle, benches all around" width="1400" height="934" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/forest.jpg" alt="Mossy rocks in the cork oak forest" width="934" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-sauna.jpg" alt="The round wood-fired sauna among the olive trees" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-icebath.jpg" alt="A cold plunge in the trees, the sauna behind" width="1400" height="934" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/river-path.jpg" alt="A mossy path along the river" width="1050" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/house.jpg" alt="The stone house with its terrace and garden" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-ladle.jpg" alt="Throwing water on the stones inside the sauna" width="934" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-night-pool.jpg" alt="The pool lit up at night" width="1400" height="934" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/mill.jpg" alt="The whitewashed mill house down a stone path" width="1050" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-stove.jpg" alt="Inside the sauna: the stove glowing under the round bench" width="933" height="1400" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-plunge.jpg" alt="Eyes closed in the cold plunge" width="1400" height="934" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/signpost.jpg" alt="A wooden signpost by the olive tree" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-dog.jpg" alt="Daniel's dog trotting past the pool" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/ganesha.jpg" alt="A stone Ganesha on the garden wall" width="1400" height="933" loading="lazy" decoding="async"></figure><figure><img src="photos/sv5/sm-night.jpg" alt="The sauna glowing red in the dark woods" width="1400" height="934" loading="lazy" decoding="async"></figure></div></div>
   </section>
 
   <section id="why">
@@ -873,10 +876,10 @@ main.page{overflow-x:clip}
       </div>
       <div class="c5 rv"><div class="vig sq free" data-vig="build" role="img" aria-label="Animation: two volunteers carry a long plank over the hill, past a sauna being built"></div></div>
     </div>
-    <p class="quote s rv" style="margin-top:72px">We believe the future of sauna culture is built through <em>collaboration</em>, and this we want to celebrate together.</p>
   </section>
 
   <section id="finale">
+    <p class="quote s byeq" id="byeQuote" aria-label="We believe the future of sauna culture is built through collaboration, and this we want to celebrate together."><span class="w">We</span> <span class="w">believe</span> <span class="w">the</span> <span class="w">future</span> <span class="w">of</span> <span class="w">sauna</span> <span class="w">culture</span> <span class="w">is</span> <span class="w">built</span> <span class="w">through</span> <span class="w"><em>collaboration</em>,</span> <span class="w">and</span> <span class="w">this</span> <span class="w">we</span> <span class="w">want</span> <span class="w">to</span> <span class="w">celebrate</span> <span class="w">together.</span></p>
     <div class="vig pano free rv" data-vig="bye" role="img" aria-label="Animation: the whole bench does a stadium wave and waves goodbye"></div>
     <h2 class="rv">Sauna Fest Portugal 2027</h2>
     <p class="rv">15–19 April 2027 · Serra Vida, Portugal</p>
@@ -2958,7 +2961,10 @@ const sBy=stage('bye',{free:1,h:2.45,disc:[COL.cream,.8],v:{az:0,el:.22,target:n
     const v=sstep(3.3,3.7,u-.05*i)*(1-sstep(7.2,7.7,u));   // then everyone waves goodbye
     if(v>0){const s=Math.sin(W.t*10+i*1.3);if(i%2){T.lsz=lerp(T.lsz,2.45+.3*s,v);T.le=lerp(T.le,-.55,v);T.lsx=lerp(T.lsx,-.35,v);}else{T.rsz=lerp(T.rsz,-2.45-.3*s,v);T.re=lerp(T.re,-.55,v);T.rsx=lerp(T.rsx,-.35,v);}T.hx-=.18*v;}
     return w>.3?'happy:laugh':v>.3?(i%3?'happy:grin':'open:smile'):'shut:smile';}));
-  S.step=dt=>{const u=S.t%S.len;if(u>3.4&&u<7&&Math.random()<dt*3){const w=S.g.position;spawnGlyph('spark',V3(w.x+rr(-2.6,2.6),rr(1.45,1.8),w.z+rr(-.1,.2)),V3(rr(-.1,.1),rr(.2,.4),0),rr(.6,1),rr(.05,.08),{g:-.1});}};}
+  S.step=dt=>{const u=S.t%S.len;
+    {const q=S.qw||(S.qw=[...document.querySelectorAll('#byeQuote .w')]);if(q.length){const n=S.t>=S.len?q.length:Math.floor(q.length*Math.min(1,Math.max(0,(u-.15)/2.7)));const k=Math.max(S.qn||0,n);
+      if(k!==S.qn){for(let j=0;j<q.length;j++)q[j].classList.toggle('on',j<k);S.qn=k;}}}
+    if(u>3.4&&u<7&&Math.random()<dt*3){const w=S.g.position;spawnGlyph('spark',V3(w.x+rr(-2.6,2.6),rr(1.45,1.8),w.z+rr(-.1,.2)),V3(rr(-.1,.1),rr(.2,.4),0),rr(.6,1),rr(.05,.08),{g:-.1});}};}
 /* 7. together: two volunteers carry a long plank over the hill, a sauna frame grows on the horizon */
 const sTo=stage('build',{free:1,h:3.4,disc:[COL.skin,.7],v:{az:-.12,el:.18,target:new T3.Vector3(0,3.35,0)}});
 {const S=sTo,RP=2.6,pl=new T3.Group();S.g.add(pl);seed=91;S.pops=[];
@@ -3808,6 +3814,7 @@ const firstGesture=e=>{if(!e.isTrusted||!musicWanted)return;const ua=navigator.u
   guitar.start();$('bSound').setAttribute('aria-pressed','true');GEV.forEach(k=>removeEventListener(k,firstGesture,true));};
 GEV.forEach(k=>addEventListener(k,firstGesture,true));
 
+{const bq=document.getElementById('byeQuote');if(bq&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>bq.classList.add('all'),6000);}},{threshold:.6});io.observe(bq);}}
 window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fetchTrip,bandReset,mpcProp,putAway,W,view,goal,select,loyly,focusOn,byName,setStyle,STYLES,stokeTrip,story,resetStory,guitar};
 })();
 </script>
@@ -3864,7 +3871,20 @@ window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fet
     x.putImageData(im,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`);}catch(e){}
   // Serra Vida gallery: a still grid; one photo is big (4 x 3 tiles). First the pool or the view from above, somewhere random.
   // Tap another photo: it grows right where it sits (its own tile stays inside it), the others slide round it
-  const box=document.getElementById('gal');if(!box)return;const F=[...box.children],RM=matchMedia('(prefers-reduced-motion: reduce)');
+  const box=document.getElementById('gal');if(!box)return;
+  {const F=[...box.children],L=document.createElement('div');L.id='lbox';L.setAttribute('role','dialog');L.setAttribute('aria-modal','true');L.setAttribute('aria-label','Photo');
+    L.innerHTML='<img alt=""><p></p><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button><button class="x" type="button" aria-label="Close">×</button>';document.body.appendChild(L);
+    const im=L.querySelector('img'),cap=L.querySelector('p');let cur=0,back=null;
+    const show=i=>{cur=(i+F.length)%F.length;const s=F[cur].querySelector('img');im.src=s.currentSrc||s.src;im.alt=s.alt;cap.textContent=s.alt;};
+    const open=i=>{back=document.activeElement;show(i);L.classList.add('on');L.querySelector('.x').focus({preventScroll:true});};
+    const close=()=>{L.classList.remove('on');if(back)try{back.focus({preventScroll:true});}catch(e){}};
+    L.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.pv'))show(cur-1);else if(e.target.closest('.nx'))show(cur+1);else close();});
+    addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
+    let tx=null;L.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});L.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40){e.preventDefault();show(cur+(d<0?1:-1));}});
+    F.forEach((f,i)=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+f.querySelector('img').alt);
+      f.addEventListener('click',()=>open(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});});
+    return;}
+  const F=[...box.children],RM=matchMedia('(prefers-reduced-motion: reduce)');
   const dims=()=>{const ph=innerWidth<=700;return {C:ph?3:6,R:ph?7:4,W:ph?3:4,H:3};};
   const ri=n=>Math.floor(Math.random()*n);
   let big=null,pos=null;
