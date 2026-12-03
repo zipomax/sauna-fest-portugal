@@ -30,7 +30,6 @@
 <style>html{background:#0D3F2A}</style>
 <style>html,body,#site{overflow-x:hidden;overflow-x:clip;max-width:100vw}#site.open{overflow-x:hidden}</style>
 <script>(function(){function fix(){var s=document.getElementById('site');if(s&&s.scrollLeft)s.scrollLeft=0;var d=document.scrollingElement;if(d&&d.scrollLeft)d.scrollLeft=0;if(window.scrollX)window.scrollTo(0,window.scrollY)}addEventListener('resize',fix);addEventListener('orientationchange',function(){setTimeout(fix,60);setTimeout(fix,400)});if(window.visualViewport)visualViewport.addEventListener('resize',fix);document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.id==='site'&&t.scrollLeft)t.scrollLeft=0},true)})();</script>
-<script>if(/[?&]edit\b/.test(location.search)){try{Object.defineProperty(window,'THREE',{configurable:true,get(){return undefined},set(){}})}catch(e){}}</script>
 <script src="/cms-config.js"></script>
 <script src="/cms.js" defer></script>
 </head>
@@ -3604,7 +3603,7 @@ function showWho(li){if(!li){whoEl.hidden=true;if(whoLi)whoLi.classList.remove('
   const p=faceFor(li);sFace.only=p;sFace.v.target.set(p.fx,1.02,0);for(const k in sFace.faces)sFace.faces[k].root.visible=sFace.faces[k]===p;
   whoEl.querySelector('h4').textContent=li.firstChild.textContent.trim();whoEl.querySelector('.sub').textContent=(li.querySelector('small')||{}).textContent||'';
   whoEl.querySelector('.d').textContent=li.dataset.desc;
-  if(li.dataset.photo){whoMini.src='photos/lineup/'+li.dataset.photo+'.jpg';whoMini.hidden=false;}else{whoMini.hidden=true;whoMini.removeAttribute('src');}
+  if(li.dataset.photo){whoMini.src=/^https:/.test(li.dataset.photo)?li.dataset.photo:'photos/lineup/'+li.dataset.photo+'.jpg';whoMini.hidden=false;}else{whoMini.hidden=true;whoMini.removeAttribute('src');}
   whoEl.hidden=false;placeWho();}
 function placeWho(){if(!whoLi||whoEl.hidden||whoEl.classList.contains('inline'))return;const r=whoLi.getBoundingClientRect(),w=whoEl.offsetWidth,h=whoEl.offsetHeight;
   let x=r.left+Math.min(r.width,whoLi.firstChild.textContent.length*13)+24,y=r.top+r.height/2-h/2;
