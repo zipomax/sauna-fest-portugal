@@ -22,10 +22,16 @@
   .hint{font-size:13px;opacity:.75;margin:6px 0 0}
   select,input[type=text],textarea{width:100%;font:inherit;padding:13px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink)}
   textarea{resize:vertical;min-height:120px}
+  #chips .g{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:14px 0 6px}
+  #chips .row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:14px;padding:8px 13px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer}
+  .chip.todo{background:#6f7d74;color:#d9ddd6;border-color:#4d5a52}
+  .chip.on{background:var(--pink);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .legend{font-size:12px;opacity:.75;margin-top:10px}
   .count{float:right;font-size:12px;opacity:.75}
   .count.over{color:var(--skin);opacity:1}
   .photo{display:flex;gap:16px;align-items:center}
-  .photo .pv{width:96px;height:96px;flex:none;border-radius:14px;border:2px dashed var(--pink);background:#0a3322 center/cover no-repeat;display:grid;place-items:center;font-size:12px;opacity:.9;text-align:center;padding:6px}
+  .photo .pv{width:108px;height:144px;flex:none;border-radius:14px;border:2px dashed var(--pink);background:#0a3322 center/cover no-repeat;display:grid;place-items:center;font-size:12px;opacity:.9;text-align:center;padding:6px}
   .photo .pv.has{border-style:solid;color:transparent}
   .pick{display:inline-block;font:inherit;font-weight:600;padding:10px 16px;border-radius:999px;border:2.5px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
   input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
@@ -35,16 +41,16 @@
   .now{margin-top:10px;padding:12px 14px;border-radius:12px;background:#0a3322;font-size:14px}
   .now b{color:var(--pink);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block}
   #team{display:none}
-  .card{border:2px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin:14px 0;display:grid;grid-template-columns:88px 1fr;gap:14px}
+  .card{border:2px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin:14px 0;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
   .card.off{opacity:.45}
-  .card img{width:88px;height:88px;object-fit:cover;border-radius:10px;background:#ddd}
+  .card img{width:96px;height:128px;object-fit:cover;border-radius:10px;background:#ddd}
   .card h3{margin:0;font:600 18px/1.2 Georgia,serif}
   .card .t{font-size:12px;opacity:.7}
   .card .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:10px;opacity:.7}
   .card p{margin:2px 0 0;opacity:1;white-space:pre-wrap;font-size:14px}
   .card .a{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
   .card a,.card button{color:var(--ink);font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-  @media(max-width:420px){.card{grid-template-columns:1fr}.card img{width:100%;height:auto;aspect-ratio:1}}
+  @media(max-width:420px){.card{grid-template-columns:1fr}.card img{width:100%;height:auto;aspect-ratio:3/4}}
 </style>
 </head>
 <body>
@@ -54,8 +60,10 @@
 
   <form id="f" novalidate>
     <div class="f">
-      <label for="who">Your name</label>
-      <select id="who" required><option value="">Choose…</option></select>
+      <span class="lab">Tap your name</span>
+      <select id="who" hidden><option value=""></option></select>
+      <div id="chips"></div>
+      <p class="legend">Grey names have not sent their photo and bio yet.</p>
       <div class="now" id="now" hidden><b>On the site now</b><span></span></div>
     </div>
 
@@ -66,7 +74,7 @@
         <div>
           <label class="pick" for="file" style="color:var(--ink);letter-spacing:0;text-transform:none;font-size:16px;margin:0">Choose a photo</label>
           <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
-          <p class="hint">JPG, PNG or WebP, up to 10 MB. A clear portrait, or a photo of you or your sauna at work. Square works best.</p>
+          <p class="hint">A <b>vertical (portrait) photo</b> works best: it shows in a tall tile on your lineup card, like the preview. A clear photo of you, or you at work. JPG, PNG or WebP, up to 10 MB.</p>
         </div>
       </div>
     </div>
@@ -100,7 +108,7 @@
   </section>
 </main>
 <script>
-const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermair", "desc": "Sauna Aufguss World Champion 2025 and 2026. Towel work at championship level, live in the big sauna."}, {"g": "Sauna masters", "k": "alena", "name": "Alena Pavlenko", "desc": "Soft sauna science from Russia: what heat, steam and rest really do to the body."}, {"g": "Sauna masters", "k": "daniel", "name": "Daniel Maciejewski", "desc": "Our host at Serra Vida. The land, the river and the big sauna are his home ground."}, {"g": "Sauna masters", "k": "ieva", "name": "Ieva Andrejevaite", "desc": "Entre Nós and Kindling in Sintra: ritual, care and slow heat."}, {"g": "Sauna masters", "k": "jjkata", "name": "JJ & Kata", "desc": "A sauna master duo joining the first edition."}, {"g": "Sauna communities", "k": "secho", "name": "séchô", "desc": "A sauna in a horse trailer that comes to you. It rolls up to the land for the weekend."}, {"g": "Sauna communities", "k": "heatual", "name": "Heatual", "desc": "A mobile sauna van with a cold tub in tow. Heat, relax, repeat."}, {"g": "Sauna communities", "k": "horizon", "name": "Healthy Horizon", "desc": "A sauna community from Lisbon."}, {"g": "Sauna communities", "k": "organic", "name": "Organic Way", "desc": "A sauna community from Ericeira, by the surf."}, {"g": "Sauna communities", "k": "inyo", "name": "Inyo", "desc": "A wood-fired sauna and relaxation garden in Ericeira."}, {"g": "Sauna communities", "k": "sauntra", "name": "Sauntra", "desc": "The sauna crew behind the heat at Goat Festival and Equilibrio Festival."}, {"g": "Sauna communities", "k": "lodge", "name": "Sweat lodge", "desc": "A traditional sweat lodge, held by Ana Tipi."}, {"g": "Sauna builders", "k": "studiomax", "name": "Studio MAX", "desc": "Architecture and sauna design from Lisbon. Designed the round sauna at Serra Vida."}, {"g": "Sauna builders", "k": "lakos", "name": "Lakos Carpentry", "desc": "Carpentry and timber work: benches, frames and doors."}, {"g": "Sauna builders", "k": "saunamo", "name": "Saunamo", "desc": "Sauna makers with a team in Ourém, spreading Finnish sauna culture one cabin at a time."}, {"g": "Musicians & DJs", "k": "leon", "name": "Leon", "desc": "Live music by the fire and the river."}, {"g": "Musicians & DJs", "k": "maxmax", "name": "Max Maxx", "desc": "Records for the evening gatherings."}, {"g": "Musicians & DJs", "k": "mahfoud", "name": "Mahfoud", "desc": "Sets for the late-night gatherings."}];
+const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermair", "desc": "Sauna Aufguss World Champion 2025 and 2026. Towel work at championship level, live in the big sauna."}, {"g": "Sauna masters", "k": "alena", "name": "Alena Pavlenko", "desc": "Soft sauna science from Russia: what heat, steam and rest really do to the body."}, {"g": "Sauna masters", "k": "daniel", "name": "Daniel Maciejewski", "desc": "Our host at Serra Vida. The land, the river and the big sauna are his home ground."}, {"g": "Sauna masters", "k": "ieva", "name": "Ieva Andrejevaite", "desc": "Entre Nós and Kindling in Sintra: ritual, care and slow heat."}, {"g": "Sauna masters", "k": "jjkata", "name": "JJ & Kata", "desc": "A sauna master duo joining the first edition."}, {"g": "Sauna communities", "k": "secho", "name": "séchô", "desc": ""}, {"g": "Sauna communities", "k": "heatual", "name": "Heatual", "desc": ""}, {"g": "Sauna communities", "k": "horizon", "name": "Healthy Horizon", "desc": ""}, {"g": "Sauna communities", "k": "organic", "name": "Organic Way", "desc": ""}, {"g": "Sauna communities", "k": "inyo", "name": "Inyo", "desc": ""}, {"g": "Sauna communities", "k": "sauntra", "name": "Sauntra", "desc": ""}, {"g": "Sauna communities", "k": "lodge", "name": "Sweat lodge", "desc": ""}, {"g": "Sauna builders", "k": "studiomax", "name": "Studio MAX", "desc": ""}, {"g": "Sauna builders", "k": "lakos", "name": "Lakos Carpentry", "desc": ""}, {"g": "Sauna builders", "k": "saunamo", "name": "Saunamo", "desc": ""}, {"g": "Musicians & DJs", "k": "leon", "name": "Leon", "desc": ""}, {"g": "Musicians & DJs", "k": "maxmax", "name": "Max Maxx", "desc": ""}, {"g": "Musicians & DJs", "k": "mahfoud", "name": "Mahfoud", "desc": ""}];
 (() => {
   const C = window.SFP_CMS || {}, $ = id => document.getElementById(id), msg = $('msg');
   const PHOTO = C.url + '/storage/v1/object/public/lineup-photos/';
@@ -114,9 +122,18 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
     const o = document.createElement('option'); o.value = n.k; o.textContent = n.name; grp.appendChild(o); });
   const byK = Object.fromEntries(NAMES.map(n => [n.k, n]));
   let live = {};
+  const chips = $('chips'); let crow = null, cg = '';
+  NAMES.forEach(n => {
+    if (n.g !== cg) { const h = document.createElement('div'); h.className = 'g'; h.textContent = n.g; crow = document.createElement('div'); crow.className = 'row'; chips.append(h, crow); cg = n.g; }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip todo'; b.dataset.k = n.k; b.textContent = n.name;
+    b.onclick = () => { sel.value = n.k; showNow(); }; crow.appendChild(b);
+  });
+  function paint() { chips.querySelectorAll('.chip').forEach(b => { const l = live[b.dataset.k] || {}, done = !!(l.bio && l.photo_url);
+    b.classList.toggle('todo', !done); b.classList.toggle('on', b.dataset.k === sel.value); b.textContent = byK[b.dataset.k].name + (done ? ' ✓' : ''); }); }
   rpc('lineup_live').then(r => r.ok ? r.json() : []).then(rows => { rows.forEach(r => live[r.k] = r); showNow(); }).catch(() => {});
   const q = new URLSearchParams(location.search).get('name'); if (q && byK[q]) sel.value = q;
   function showNow() {
+    paint();
     const n = byK[sel.value], box = $('now');
     if (!n) { box.hidden = true; return; }
     const l = live[n.k] || {};
@@ -145,14 +162,14 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
       blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .88));
       if (!blob) throw 0;
       pv.style.backgroundImage = 'url(' + URL.createObjectURL(blob) + ')'; pv.classList.add('has'); pv.textContent = '';
-      msg.textContent = '';
+      msg.textContent = bmp.width > bmp.height * 1.05 ? 'This photo is horizontal. The lineup tile is vertical, so the sides will be cut off, as in the preview. A vertical photo will look better.' : '';
     } catch (err) { msg.textContent = 'This photo format did not open here. Please try a JPG or PNG.'; e.target.value = ''; }
   };
 
   $('f').onsubmit = async e => {
     e.preventDefault();
     const k = sel.value, bio = $('bio').value.trim(), off = $('off').value.trim(), ct = $('ct').value.trim();
-    if (!k) { msg.textContent = 'Please choose your name first.'; sel.focus(); return; }
+    if (!k) { msg.textContent = 'Please tap your name first.'; chips.scrollIntoView({ block: 'center' }); return; }
     if (!blob && !bio && !off) { msg.textContent = 'Add a photo, a bio or what you would like to host.'; return; }
     const b = $('go'); b.disabled = true; msg.textContent = 'Sending…';
     try {
@@ -167,7 +184,7 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
         body: JSON.stringify({ k, name: byK[k].name, photo_url, bio: bio || null, offerings: off || null, contact: ct || null }) });
       if (!r.ok) throw new Error('could not save (' + r.status + ')');
       msg.textContent = 'Thank you, ' + byK[k].name + '! It is in. You can send again any time to change it.';
-      if (bio) { live[k] = Object.assign(live[k] || {}, { bio }); showNow(); }
+      live[k] = Object.assign(live[k] || {}, bio ? { bio } : {}, photo_url ? { photo_url } : {}); showNow();
       if (key) loadTeam();
     } catch (err) { msg.textContent = 'Something went wrong: ' + err.message + '. Please try again.'; }
     b.disabled = false;
