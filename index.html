@@ -635,7 +635,8 @@ main.page{overflow-x:clip}
   <style>#intro,.page #intro{padding-top:0!important}#intro .banner{margin-top:0;height:100vh;height:100svh;min-height:540px}
 #idea .c7{position:relative;z-index:2}
 #village .incl{max-width:46ch;margin:18px 0 0}
-@media(min-width:701px){#idea .two{grid-template-rows:auto auto;row-gap:0;align-items:start}#idea .two>div{display:contents}#idea .two>div>h3{grid-column:2;grid-row:1;align-self:end}#idea .two>ul.dots{grid-column:1;grid-row:2;margin-top:0!important}#idea .two>div>ul.dots{grid-column:2;grid-row:2}}</style>
+@media(min-width:861px){#idea .two{grid-template-rows:auto auto;row-gap:0;align-items:start}#idea .two>div{display:contents}#idea .two>div>h3{grid-column:2;grid-row:1;align-self:end}#idea .two>ul.dots{grid-column:1;grid-row:2;margin-top:0!important}#idea .two>div>ul.dots{grid-column:2;grid-row:2}}</style>
+<style>@media (orientation:landscape) and (max-height:600px){#heroCap{max-width:44vw}#heroCap .t{font-size:clamp(26px,7.2vh,40px)}#bDown.pill{left:auto!important;right:max(20px,env(safe-area-inset-right,0px));transform:none!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}.vig{max-width:min(100%,106svh);margin-left:auto!important;margin-right:auto!important}.vig.sq{max-width:min(100%,80svh)}.vig.tall{max-width:min(100%,64svh)}.ph img{max-height:84svh}#intro .banner{min-height:0;height:100svh}}</style>
 <section id="idea" class="loud">
     <div class="row">
       <div class="c5 rv"><div class="vig sq free" data-vig="dance" role="img" aria-label="Animation: five bathers in towels holding hands and dancing in a ring around a cork oak"></div></div>
@@ -2437,7 +2438,7 @@ let cssW=1,cssH=1,dpr=1,baseVH=6.4,autoTurn=true,lastInteract=0;
 function resize(){cssW=innerWidth;cssH=innerHeight;dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(dpr);renderer.setSize(cssW,cssH,false);
   makeRT(Math.round(cssW*dpr),Math.round(cssH*dpr));oMat.uniforms.px.value.set(1/(cssW*dpr),1/(cssH*dpr));
   baseVH=Math.max(6.3,6.6/(cssW/cssH));updateCrop();}
-function camSet(camera,v,aspect,vh,offX=0,offY=0){
+function camSet(camera,v,aspect,vh,offX=0,offY=0){if(camera===cam&&aspect>1.55&&cssH<600)offX-=vh*aspect*.19;
   camera.left=offX-vh*aspect/2;camera.right=offX+vh*aspect/2;camera.top=offY+vh/2;camera.bottom=offY-vh/2;camera.updateProjectionMatrix();
   const d=new T3.Vector3(Math.sin(v.az)*Math.cos(v.el),Math.sin(v.el),Math.cos(v.az)*Math.cos(v.el));
   camera.position.copy(v.target).addScaledVector(d,30);camera.lookAt(v.target);}
