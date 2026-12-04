@@ -3661,7 +3661,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('#site .vig').forEach(v=>{const r=v.closest('.rv');if(r)r.classList.remove('rv');});   // windows into the canvas never slide (the GL frame would lag)
 document.querySelectorAll('#site .rv').forEach(el=>io.observe(el));
 /* ---- per-frame: gate spring, vignette life, layered render ---- */
-const _sq=new T3.Quaternion();
+const _sq=new T3.Quaternion();let VFRAME=0;
 function siteFrame(realDt,dt,th){
   if(SITE.mode==='hero'){if(performance.now()-SITE.lastIn>900)SITE.pull=Math.max(0,SITE.pull-realDt*.9);
     SITE.st=innerHeight*.17*rubber(SITE.pull);siteEl.scrollTop=SITE.st;}
@@ -3671,24 +3671,34 @@ function siteFrame(realDt,dt,th){
   {const pf=SITE.mode==='hero'?Math.min(1,SITE.pull*1.7):1;document.body.classList.toggle('pulling',pf>.001);document.body.style.setProperty('--pf',pf.toFixed(3));}
   const H=innerHeight,st=SITE.st;
   for(const S of VIG){if(!S.el){S.vis=false;continue;}const r0=S.el.getBoundingClientRect(),q=v=>Math.round(v*dpr)/dpr,r={left:q(r0.left),top:q(r0.top),width:q(r0.width),height:q(r0.height)};r.right=r.left+r.width;r.bottom=r.top+r.height;S.r=r;S.vis=st>2&&r.bottom>0&&r.top<H&&r.width>0&&r.right>0&&r.left<cssW;
+    {const mx=cssW*.6,my=H*.5;S.near=!S.vis&&st>2&&!!S.c2&&r.width>0&&r.height<=cssH&&r.bottom>-my&&r.top<H+my&&r.right>-mx&&r.left<cssW+mx;}
     if(S.vis||S.warm){const sdt=RM.matches&&S.t>2.2?0:dt*W.speed;S.t+=sdt;for(const p of S.people){p.vt=S.t;}S.step&&S.step(sdt);}}
   VPEOPLE.forEach(p=>{const S=VIG.find(s=>s.g===p.root.parent);if(S&&S.vis&&dt>0&&!(RM.matches&&S.t>2.2)&&!(S.only!==undefined&&S.only!==p&&!(S.only&&S.only.pair&&S.only.pair.includes(p)))){p.vt=S.t;for(let k=0;k<W.speed;k++)p.update(dt);}});
-  const anyV=VIG.some(S=>S.vis);
+  const anyV=VIG.some(S=>S.vis||S.near);VFRAME=(VFRAME+1)%3;
   if(st<=.5&&!anyV){renderer.setScissorTest(false);CLEAR=COL.bg;renderAll(cam,th);return;}
   renderer.setScissorTest(false);renderer.setRenderTarget(null);renderer.setClearColor(COL.bg,1);renderer.clear();renderer.setScissorTest(true);
   for(const o of VIG)o.g.visible=false;
-  if(st<H){const d=st/H*(cam.top-cam.bottom);cam.top-=d;cam.bottom-=d;cam.updateProjectionMatrix();renderer.setScissor(0,st,cssW,H-st);CLEAR=COL.bg;renderAll(cam,th);}
-  for(const S of VIG){if(!S.vis)continue;for(const o of VIG)o.g.visible=o===S;const r=S.r,VH=S.h*H/r.height,cx=r.left+r.width/2,cy=r.top+r.height/2;
-    S.v.az=S.v.az;camSet(S.cam,S.v,cssW/H,VH,-(cx-cssW/2)*VH/H,(cy-H/2)*VH/H);S.cam.position.add(S.g.position);S.cam.updateMatrixWorld();
+  // one scene card: whole = drawn complete at the centre of the GL layer, then copied into the card in one piece
+  const vig1=(S,whole)=>{for(const o of VIG)o.g.visible=o===S;const r0=S.r,BH=whole?cssH:H;let r=r0;
+    if(whole){const L=Math.round((cssW-r0.width)/2*dpr)/dpr,Tp=Math.round((cssH-r0.height)/2*dpr)/dpr;r={left:L,top:Tp,width:r0.width,height:r0.height,right:L+r0.width,bottom:Tp+r0.height};}
+    const VH=S.h*BH/r.height,cx=r.left+r.width/2,cy=r.top+r.height/2;
+    camSet(S.cam,S.v,cssW/BH,VH,-(cx-cssW/2)*VH/BH,(cy-BH/2)*VH/BH);S.cam.position.add(S.g.position);S.cam.updateMatrixWorld();
     if(S.discM){S.discM.quaternion.copy(S.cam.quaternion);const dir=S.cam.getWorldDirection(V3());S.discM.position.copy(S.v.target).addScaledVector(dir,3.2);S.discM.position.y+=S.discY??.35;}
     const gx=S.g.position.x;for(const g of glyphs)if(g.alive&&Math.abs(g.m.position.x-gx)<20){g.m.quaternion.copy(S.cam.quaternion);g.m.rotateZ(g.rot);}
     for(const q of puffs)if(q.alive&&q.vig&&Math.abs(q.m.position.x-gx)<20){q.m.quaternion.copy(S.cam.quaternion);q.m.material.userData.uF.value=q.fade??1;}
-    renderer.setScissor(r.left,H-r.bottom,r.width,r.height);CLEAR=S.bg;const gr=oMat.uniforms.grain.value;if(S.free||S.noGrain)oMat.uniforms.grain.value=0;renderAll(S.cam,th);oMat.uniforms.grain.value=gr;if(S.post)S.post(cssW,H);
+    renderer.setScissor(r.left,BH-r.bottom,r.width,r.height);CLEAR=S.bg;const gr=oMat.uniforms.grain.value;if(S.free||S.noGrain)oMat.uniforms.grain.value=0;renderAll(S.cam,th);oMat.uniforms.grain.value=gr;
+    if(S.post){S.r=r;S.post(cssW,BH);S.r=r0;}
+    if(!S.c2)return;
     // hand the frame to the card's own canvas, so the drawing scrolls with the page (no lag, no shake on phones), then wipe it off the fixed layer
-    if(S.c2){const sx=Math.max(0,r.left),sy=Math.max(0,r.top),ex=Math.min(cssW,r.right),ey=Math.min(H,r.bottom);
-      if(ex>sx&&ey>sy){const c=S.c2.canvas,W2=Math.round(r.width*dpr),H2=Math.round(r.height*dpr);if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;}
-        S.c2.drawImage(canvas,sx*dpr,sy*dpr,(ex-sx)*dpr,(ey-sy)*dpr,(sx-r.left)*dpr,(sy-r.top)*dpr,(ex-sx)*dpr,(ey-sy)*dpr);
-        renderer.setRenderTarget(null);renderer.setScissor(r.left,H-r.bottom,r.width,r.height);renderer.setClearColor(COL.bg,1);renderer.clear();}}}
+    const c=S.c2.canvas,W2=Math.round(r.width*dpr),H2=Math.round(r.height*dpr);
+    const sx=Math.max(0,r.left),sy=Math.max(0,r.top),ex=Math.min(cssW,r.right),ey=Math.min(BH,r.bottom);
+    if(ex>sx&&ey>sy){if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;}
+      S.c2.drawImage(canvas,sx*dpr,sy*dpr,(ex-sx)*dpr,(ey-sy)*dpr,(sx-r.left)*dpr,(sy-r.top)*dpr,(ex-sx)*dpr,(ey-sy)*dpr);
+      renderer.setRenderTarget(null);renderer.setScissor(r.left,BH-r.bottom,r.width,r.height);renderer.setClearColor(COL.bg,1);renderer.clear();}};
+  const fits=S=>!!S.c2&&S.r.height<=cssH;   // a box a bit wider than the phone (dance, walk) is centred, its overhang is never on screen anyway
+  for(const S of VIG)if((S.vis&&fits(S))||(S.near&&VFRAME===0))vig1(S,true);
+  if(st<H){const d=st/H*(cam.top-cam.bottom);cam.top-=d;cam.bottom-=d;cam.updateProjectionMatrix();renderer.setScissor(0,st,cssW,H-st);CLEAR=COL.bg;renderAll(cam,th);}
+  for(const S of VIG)if(S.vis&&!fits(S))vig1(S,false);
   renderer.setScissorTest(false);CLEAR=COL.bg;}
 VIG.forEach(S=>{S.people=VPEOPLE.filter(p=>p.root.parent===S.g);
   if(S.el){const c=document.createElement('canvas');c.className='vc';c.setAttribute('aria-hidden','true');S.el.prepend(c);S.c2=c.getContext('2d');
