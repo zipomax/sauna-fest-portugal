@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Festival","name":"Sauna Fest Portugal 2027","description":"Portugal's first ever Sauna Festival. A celebration of sauna culture in all its forms.","startDate":"2027-04-15","endDate":"2027-04-19","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Serra Vida","address":{"@type":"PostalAddress","addressRegion":"Portalegre","addressCountry":"PT"}},"image":["https://saunafest.pt/og-flyer.jpg"],"offers":{"@type":"Offer","price":"350","priceCurrency":"EUR","availability":"https://schema.org/PreOrder","url":"https://saunafest.pt/#tickets"},"maximumAttendeeCapacity":120}</script>
 <noscript><style>#arrive,#loading{display:none!important}#site{position:static!important;opacity:1!important;visibility:visible!important}</style></noscript>
 <script>window.SFP_LOOP_BASE='loops/';window.SFP_MAILTO='info@saunafest.pt';</script>
@@ -37,10 +37,11 @@
 <style>
 /* Layout: one-screen world. Full-bleed WebGL stage, ink-on-cream sticker controls floating at the edges.
    Deliberately single-theme: the festival lives on its orange ground in any host theme. */
+@font-face{font-family:'Redaction';src:url(fonts/redaction-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Redaction';src:url(fonts/redaction-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Redaction';src:url(fonts/redaction-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 :root{
   --bg:#0D3F2A; --ink:#1E1918; --cream:#FBEFDC; --pink:#F8B9B5; --skin:#FF6130; --shade:rgba(30,25,24,.42);
-  --display:'Fraunces',Georgia,'Times New Roman',serif;
-  --mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+  --display:'Redaction',Georgia,'Times New Roman',serif;
+  --mono:'Courier Prime',ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 html,body{height:100%}
@@ -843,13 +844,13 @@ main.page{overflow-x:clip}
 <path d="M97.6,137.0L102.8,132.3L107.8,129.1L110.5,128.0L122.1,124.9L125.0,123.3L127.8,123.5L130.0,128.0L131.9,130.1L127.8,138.0L127.3,140.2L129.6,144.3L131.1,146.0L134.2,145.9L139.8,143.2L143.5,141.0L155.8,140.7L158.3,141.6L160.1,142.8L165.5,144.3L171.2,144.5L178.4,142.4L181.7,140.2L182.2,137.9L182.4,136.0L184.9,134.2L187.6,135.3L191.3,136.3L200.0,136.7L201.7,135.4L204.8,135.8L208.7,137.5L213.3,136.9L215.6,139.0L216.6,141.6L216.8,147.6L216.6,153.5L217.3,155.8L220.4,156.3L225.4,156.3L229.9,157.9L233.3,160.7L234.5,163.6L235.1,165.5L233.3,166.8L230.8,171.0L224.9,176.6L216.2,181.6L209.4,187.8L204.8,195.3L199.2,198.4L197.5,200.1L196.7,202.2L200.6,211.3L201.7,218.4L202.7,227.0L201.9,229.4L201.7,239.0L200.7,241.8L200.9,244.0L202.5,246.4L203.1,248.7L200.4,251.7L195.5,255.1L192.1,258.2L191.1,261.0L191.3,262.8L197.3,268.7L198.4,271.2L197.7,277.1L194.2,286.8L190.9,292.8L186.5,295.0L168.5,295.1L164.1,296.4L168.9,305.2L173.4,309.2L174.9,310.1L176.4,319.0L183.6,333.2L190.5,335.1L193.0,338.7L192.5,343.6L190.3,349.2L186.1,354.8L181.1,358.7L177.8,362.6L177.6,367.2L176.4,372.9L174.9,377.5L174.5,380.7L187.2,400.0L194.2,399.0L193.8,404.1L191.7,409.4L189.0,410.5L183.0,412.1L177.2,419.2L172.6,427.5L169.1,431.7L165.8,441.6L166.2,445.9L167.8,452.5L171.0,470.0L166.4,470.8L148.1,482.2L142.5,482.2L131.9,477.2L113.4,475.5L107.2,474.0L99.7,477.3L93.9,477.2L89.1,481.4L85.8,480.2L89.7,470.9L95.6,452.4L95.4,441.1L96.8,431.3L95.3,421.6L92.2,415.5L96.2,399.7L95.8,391.6L92.2,381.4L103.5,383.0L99.9,378.9L96.4,376.4L93.1,376.9L90.2,376.8L80.6,380.8L75.8,382.0L74.2,381.3L74.8,375.0L72.3,366.7L76.2,364.5L80.8,363.9L84.6,360.4L87.0,356.4L85.6,349.5L89.1,342.8L96.8,337.2L92.7,338.1L88.1,341.6L80.8,354.2L78.5,360.6L72.1,362.7L66.5,363.8L63.8,363.1L60.3,361.5L60.0,356.8L60.3,353.0L62.7,345.5L63.4,334.8L66.9,325.3L66.5,322.8L65.6,319.0L68.6,315.4L72.3,312.9L77.7,304.7L85.4,285.2L94.5,264.6L93.7,262.1L91.8,260.2L92.6,254.7L98.0,230.4L100.1,227.2L102.6,220.1L103.2,208.6L104.1,200.8L103.9,196.7L103.2,192.0L99.7,182.9L96.2,163.6L95.8,157.2L98.7,154.0L93.9,153.5L91.8,149.3L92.2,144.7L97.6,137.0Z" fill="#FFF6EA"/>
 <path d="M97.6,137.0L102.8,132.3L107.8,129.1L110.5,128.0L122.1,124.9L125.0,123.3L127.8,123.5L130.0,128.0L131.9,130.1L127.8,138.0L127.3,140.2L129.6,144.3L131.1,146.0L134.2,145.9L139.8,143.2L143.5,141.0L155.8,140.7L158.3,141.6L160.1,142.8L165.5,144.3L171.2,144.5L178.4,142.4L181.7,140.2L182.2,137.9L182.4,136.0L184.9,134.2L187.6,135.3L191.3,136.3L200.0,136.7L201.7,135.4L204.8,135.8L208.7,137.5L213.3,136.9L215.6,139.0L216.6,141.6L216.8,147.6L216.6,153.5L217.3,155.8L220.4,156.3L225.4,156.3L229.9,157.9L233.3,160.7L234.5,163.6L235.1,165.5L233.3,166.8L230.8,171.0L224.9,176.6L216.2,181.6L209.4,187.8L204.8,195.3L199.2,198.4L197.5,200.1L196.7,202.2L200.6,211.3L201.7,218.4L202.7,227.0L201.9,229.4L201.7,239.0L200.7,241.8L200.9,244.0L202.5,246.4L203.1,248.7L200.4,251.7L195.5,255.1L192.1,258.2L191.1,261.0L191.3,262.8L197.3,268.7L198.4,271.2L197.7,277.1L194.2,286.8L190.9,292.8L186.5,295.0L168.5,295.1L164.1,296.4L168.9,305.2L173.4,309.2L174.9,310.1L176.4,319.0L183.6,333.2L190.5,335.1L193.0,338.7L192.5,343.6L190.3,349.2L186.1,354.8L181.1,358.7L177.8,362.6L177.6,367.2L176.4,372.9L174.9,377.5L174.5,380.7L187.2,400.0L194.2,399.0L193.8,404.1L191.7,409.4L189.0,410.5L183.0,412.1L177.2,419.2L172.6,427.5L169.1,431.7L165.8,441.6L166.2,445.9L167.8,452.5L171.0,470.0L166.4,470.8L148.1,482.2L142.5,482.2L131.9,477.2L113.4,475.5L107.2,474.0L99.7,477.3L93.9,477.2L89.1,481.4L85.8,480.2L89.7,470.9L95.6,452.4L95.4,441.1L96.8,431.3L95.3,421.6L92.2,415.5L96.2,399.7L95.8,391.6L92.2,381.4L103.5,383.0L99.9,378.9L96.4,376.4L93.1,376.9L90.2,376.8L80.6,380.8L75.8,382.0L74.2,381.3L74.8,375.0L72.3,366.7L76.2,364.5L80.8,363.9L84.6,360.4L87.0,356.4L85.6,349.5L89.1,342.8L96.8,337.2L92.7,338.1L88.1,341.6L80.8,354.2L78.5,360.6L72.1,362.7L66.5,363.8L63.8,363.1L60.3,361.5L60.0,356.8L60.3,353.0L62.7,345.5L63.4,334.8L66.9,325.3L66.5,322.8L65.6,319.0L68.6,315.4L72.3,312.9L77.7,304.7L85.4,285.2L94.5,264.6L93.7,262.1L91.8,260.2L92.6,254.7L98.0,230.4L100.1,227.2L102.6,220.1L103.2,208.6L104.1,200.8L103.9,196.7L103.2,192.0L99.7,182.9L96.2,163.6L95.8,157.2L98.7,154.0L93.9,153.5L91.8,149.3L92.2,144.7L97.6,137.0Z" fill="url(#ib-hatch)" stroke="none" filter="url(#ib-crayon)"/>
 </g></g>
-<g font-family="Fraunces,Georgia,serif" font-style="italic" fill="#1E1918">
+<g font-family="Redaction,Georgia,serif" font-style="italic" fill="#1E1918">
 
 
 
 
 </g>
-<g font-family="'DM Mono',monospace" font-size="12.5" fill="#1E1918" letter-spacing=".04em">
+<g font-family="'Courier Prime',monospace" font-size="12.5" fill="#1E1918" letter-spacing=".04em">
 <circle cx="78.2" cy="362.3" r="4.5" fill="#1E1918"/><text fill="#FBEFDC" x="69.2" y="378.3" text-anchor="end">Lisbon</text>
 <circle cx="106.6" cy="192.3" r="4.5" fill="#1E1918"/><text x="116.6" y="196.3">Porto</text>
 <circle cx="369.6" cy="243.4" r="4.5" fill="#1E1918"/><text x="379.6" y="247.4">Madrid</text>
@@ -863,8 +864,8 @@ main.page{overflow-x:clip}
 <path d="M-19,-15 L0,-32 L19,-15 Z" fill="#1F5A3A"/>
 <path d="M-4,0 V-9 H4 V0" fill="#FF6130"/>
 </g>
-<text x="24" y="-10" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="21" fill="#1E1918">Serra Vida</text>
-<text x="24" y="8" font-family="'DM Mono',monospace" font-size="11.5" fill="#1E1918" letter-spacing=".04em">near Marvão · 2h30 from Lisbon</text>
+<text x="24" y="-10" font-family="Redaction,Georgia,serif" font-weight="600" font-size="21" fill="#1E1918">Serra Vida</text>
+<text x="24" y="8" font-family="'Courier Prime',monospace" font-size="11.5" fill="#1E1918" letter-spacing=".04em">near Marvão · 2h30 from Lisbon</text>
 </g>
 </g>
 </svg>
@@ -1226,7 +1227,7 @@ for(let i=0;i<24;i++){const a=i/24*TAU+rnd()*.2;const m=add(scene,PLANE,0,{mater
 
 function glyphTex(draw){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle=g.strokeStyle=HEX(COL.ink);g.lineWidth=9;g.lineCap='round';g.lineJoin='round';draw(g);return new T3.CanvasTexture(c);}
 const GLY={
-  z:glyphTex(g=>{g.font='bold 96px "DM Mono",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('z',64,60);}),
+  z:glyphTex(g=>{g.font='bold 96px "Courier Prime",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('z',64,60);}),
   note:glyphTex(g=>{g.beginPath();g.ellipse(46,92,20,15,-.4,0,TAU);g.fill();g.beginPath();g.moveTo(63,88);g.lineTo(63,20);g.lineTo(98,34);g.stroke();}),
   spark:glyphTex(g=>{for(let i=0;i<8;i++){const a=i/8*TAU;g.beginPath();g.moveTo(64+Math.cos(a)*26,64+Math.sin(a)*26);g.lineTo(64+Math.cos(a)*56,64+Math.sin(a)*56);g.stroke();}}),
   leaf:glyphTex(g=>{g.beginPath();g.ellipse(64,64,20,40,0,0,TAU);g.fill();g.strokeStyle=HEX(COL.pink);g.lineWidth=4;g.beginPath();g.moveTo(64,34);g.lineTo(64,94);g.stroke();}),
@@ -2578,11 +2579,11 @@ function drawCloudFlyer(g,w,h){const t1=$('fT1').value,t2=$('fT2').value.toUpper
   g.fillStyle=HEX(COL.pink);for(const [x,y,r] of puffs){g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
   g.fillStyle='rgba(251,239,220,.32)';for(const [x,y,r] of puffs.slice(13,20)){g.beginPath();g.arc(x-r*.2,y-r*.28,r*.5,0,TAU);g.fill();}
   // title in ink, centred in the cloud
-  const s1=Math.min(w*.13,h*.095);g.font=`600 ${s1}px "Fraunces", Georgia, serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='alphabetic';
+  const s1=Math.min(w*.13,h*.095);g.font=`700 ${s1}px "Redaction", Georgia, serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='alphabetic';
   const words=t1.split(' ');const lines=[];let line='';for(const wd of words){const t=line?line+' '+wd:wd;if(g.measureText(t).width>w*.84&&line){lines.push(line);line=wd;}else line=t;}lines.push(line);
   const lh=s1*.92,top=h*.185-lines.length*lh/2+s1*.75;lines.forEach((ln,i)=>g.fillText(ln,w/2,top+i*lh));
   // the facts at the bottom, cream on the green
-  const s2=Math.max(9,Math.min(w*.036,h*.026));g.font=`500 ${s2}px "DM Mono", monospace`;if('letterSpacing' in g)g.letterSpacing=(s2*.06)+'px';
+  const s2=Math.max(9,Math.min(w*.036,h*.026));g.font=`400 ${s2}px "Courier Prime", monospace`;if('letterSpacing' in g)g.letterSpacing=(s2*.06)+'px';
   g.strokeStyle=INK;g.lineJoin='round';g.lineWidth=s2*.18;g.fillStyle=HEX(COL.cream);
   const yb=h*.955;const L=[t2,t3].filter(Boolean);L.forEach((t,i)=>{const y=yb-(L.length-1-i)*s2*1.6;g.strokeText(t,w/2,y);g.fillText(t,w/2,y);});
   g.restore();}
@@ -2591,7 +2592,7 @@ function layoutText(w,h){const s1=Math.min(w*.135,h*.1),s2=Math.max(9,Math.min(w
 
 async function exportFlyer(){
   const r=cropRect(),fw=r.fw,fh=r.fh;$('fExport').textContent='Rendering…';await new Promise(res=>setTimeout(res,30));
-  try{await document.fonts.load('600 80px "Fraunces"');await document.fonts.load('500 30px "DM Mono"');}catch(e){}
+  try{await document.fonts.load('700 80px "Redaction"');await document.fonts.load('400 30px "Courier Prime"');}catch(e){}
   const vh=baseVH/view.zoom;const worldPerPx=vh/cssH;const ex=cam.clone();
   camSet(ex,view,fw/fh,r.h*worldPerPx);
   const ss=Math.max(1,Math.min(2,Math.sqrt(16e6/(fw*fh))));const rw=Math.round(fw*ss),rh=Math.round(fh*ss);
@@ -2603,10 +2604,10 @@ async function exportFlyer(){
   resize();
   if(textPos==='cloud')drawCloudFlyer(g,fw,fh);
   else if(textPos!=='none'){const L=layoutText(fw,fh);g.fillStyle=HEX(COL.cream);g.textBaseline='top';
-    g.font=`600 ${L.s1}px "Fraunces", Georgia, serif`;const words=$('fT1').value.split(' ');let line='',y=L.y1;const lines=[];
+    g.font=`700 ${L.s1}px "Redaction", Georgia, serif`;const words=$('fT1').value.split(' ');let line='',y=L.y1;const lines=[];
     for(const wd of words){const t=line?line+' '+wd:wd;if(g.measureText(t).width>fw*.88&&line){lines.push(line);line=wd;}else line=t;}lines.push(line);
     g.strokeStyle=INK;g.lineJoin='round';g.lineWidth=L.s1*.04;lines.forEach((ln,i)=>{g.strokeText(ln,fw*.06,y+i*L.s1*.9);g.fillText(ln,fw*.06,y+i*L.s1*.9);});
-    g.font=`500 ${L.s2}px "DM Mono", monospace`;if('letterSpacing' in g)g.letterSpacing=(L.s2*.04)+'px';
+    g.font=`400 ${L.s2}px "Courier Prime", monospace`;if('letterSpacing' in g)g.letterSpacing=(L.s2*.04)+'px';
     g.lineWidth=L.s2*.16;const t2y=y+lines.length*L.s1*.9+L.s2*.8;g.strokeText($('fT2').value.toUpperCase(),fw*.06,t2y);g.fillText($('fT2').value.toUpperCase(),fw*.06,t2y);
     const t3=$('fT3').value.toUpperCase();if(t3){g.strokeText(t3,fw*.06,t2y+L.s2*1.55);g.fillText(t3,fw*.06,t2y+L.s2*1.55);}}
   $('mImg').src=out.toDataURL('image/png');$('mInfo').textContent=`${$('fFormat').selectedOptions[0].textContent} · rendered ${fw}×${fh}`;$('modal').hidden=false;$('fExport').textContent='Export image';
