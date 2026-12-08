@@ -3665,7 +3665,7 @@ function showWho(li){if(!li){whoEl.hidden=true;if(whoLi)whoLi.classList.remove('
   const p=faceFor(li);sFace.only=p;sFace.v.target.set(p.fx,1.02,0);for(const k in sFace.faces)sFace.faces[k].root.visible=sFace.faces[k]===p;
   whoEl.querySelector('h4').textContent=li.firstChild.textContent.trim();whoEl.querySelector('.sub').textContent=(li.querySelector('small')||{}).textContent||'';
   whoEl.querySelector('.d').textContent=li.dataset.desc;
-  if(li.dataset.photo){whoMini.src=/^https:/.test(li.dataset.photo)?li.dataset.photo:'photos/lineup/'+li.dataset.photo+'.jpg';whoMini.hidden=false;}else{whoMini.hidden=true;whoMini.removeAttribute('src');}
+  if(li.dataset.photo){whoMini.src=/^https:/.test(li.dataset.photo)?li.dataset.photo:'photos/lineup/'+li.dataset.photo+'.jpg?v=2';whoMini.hidden=false;}else{whoMini.hidden=true;whoMini.removeAttribute('src');}
   whoEl.hidden=false;placeWho();}
 function placeWho(){if(!whoLi||whoEl.hidden||whoEl.classList.contains('inline'))return;const r=whoLi.getBoundingClientRect(),w=whoEl.offsetWidth,h=whoEl.offsetHeight;
   let x=r.left+Math.min(r.width,whoLi.firstChild.textContent.length*13)+24,y=r.top+r.height/2-h/2;
