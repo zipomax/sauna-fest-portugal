@@ -535,7 +535,7 @@ body.onsite #heroCap,body.nogl #heroCap{opacity:0;pointer-events:none}body.onsit
   <svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 2v30M4 22l11 12 11-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect class="fill" x="13" y="2" width="4" height="28" rx="2" fill="#FF6130"/></svg>
 </button>
 <nav id="nav" aria-label="Festival sections">
-  <button class="wm" type="button" id="bTop" aria-label="Back up to the sauna circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FBEFDC" stroke-width="3"/><circle cx="12" cy="12" r="3.2" fill="#FF6130"/></svg>Sauna Festival Portugal</button>
+  <button class="wm" type="button" id="bTop" aria-label="Back up to the sauna circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FBEFDC" stroke-width="3"/><circle cx="12" cy="12" r="3.2" fill="#FF6130"/></svg>Sauna Fest Portugal</button>
   <ul class="links">
     <li><a href="#idea">About</a></li><li><a href="#village">The vision</a></li><li><a href="#programme">Daily program</a></li><li><a href="#lineup">Lineup</a></li><li><a href="#tickets">Tickets</a></li><li><a href="#practical">Info</a></li>
   </ul>
@@ -921,12 +921,12 @@ main.page{overflow-x:clip}
 </div>
 
 <div id="loading">heating up…</div>
-<div id="arrive" role="status" aria-label="Sauna Festival Portugal, heating up">
+<div id="arrive" role="status" aria-label="Sauna Fest Portugal, heating up">
   <div class="puffs" aria-hidden="true"></div>
   <div class="print mottle" aria-hidden="true"></div>
   <div class="door">
     <p class="ak">Portugal's first ever Sauna Festival</p>
-    <p class="at" id="arriveTitle">Sauna Festival<br>Portugal</p>
+    <p class="at" id="arriveTitle">Sauna Fest<br>Portugal</p>
     <p class="aw">15–19 April 2027 · Serra Vida</p>
     <p class="af">120 guests · €350 ticket</p>
     <div class="heat" aria-hidden="true"><i><b></b></i><span>heating up <em>20°</em></span></div>
@@ -937,7 +937,7 @@ main.page{overflow-x:clip}
 <div id="heroCap"><p class="k">Sauna Fest Portugal · 2027</p><p class="t">Portugal's first ever<br>Sauna Festival.</p><p class="w">15–19 April 2027 · Serra Vida, Portugal</p><button class="btn water" type="button" data-open="rsvp">Get your tickets</button></div>
 <div class="ui">
   <header>
-    <p class="h1">Sauna Festival Portugal</p>
+    <p class="h1">Sauna Fest Portugal</p>
     <p class="when">15–19 April 2027 · Serra Vida<br>The first sauna festival in Portugal</p>
   </header>
   <div class="dock">
@@ -1050,7 +1050,7 @@ main.page{overflow-x:clip}
     <button class="btn" id="fTop">Top</button>
     <button class="btn" id="fLow">Low</button>
   </div>
-  <label>Headline <input type="text" id="fT1" value="Sauna Festival Portugal"></label>
+  <label>Headline <input type="text" id="fT1" value="Sauna Fest Portugal"></label>
   <label>Second line <input type="text" id="fT2" value="15–19 April 2027 · Serra Vida"></label>
   <label>Third line <input type="text" id="fT3" value="The first sauna festival in Portugal"></label>
   <div class="seg" role="group" aria-label="Text position">
@@ -2630,7 +2630,7 @@ $('rsvpX').onclick=()=>{rsvpEl.hidden=true;$('bRsvp').setAttribute('aria-expande
 $('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();
   const email=$('rEmail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){rMsg.textContent='That email looks incomplete. Check it and try again.';$('rEmail').focus();return;}
-  if(window.SFP_MAILTO){location.href='mailto:'+window.SFP_MAILTO+'?subject='+encodeURIComponent('RSVP · Sauna Festival Portugal')+'&body='+encodeURIComponent('Please put me on the list.\n\nEmail: '+email);
+  if(window.SFP_MAILTO){location.href='mailto:'+window.SFP_MAILTO+'?subject='+encodeURIComponent('RSVP · Sauna Fest Portugal')+'&body='+encodeURIComponent('Please put me on the list.\n\nEmail: '+email);
     rMsg.textContent='Your email app opens with the RSVP ready. Press send and you are on the list.';loyly();return;}
   $('rSubmit').disabled=true;$('rSubmit').textContent='Sending…';
   await Promise.race([rsvpInit(),new Promise(r=>setTimeout(r,10000))]);
@@ -2655,7 +2655,7 @@ $('involveForm').addEventListener('submit',async e=>{e.preventDefault();
   const email=$('iEmail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){iMsg.textContent='That email looks incomplete. Check it and try again.';$('iEmail').focus();return;}
   if(window.SFP_MAILTO){const nm=$('iName').value.trim(),nt=$('iNote').value.trim();
-    location.href='mailto:'+window.SFP_MAILTO+'?subject='+encodeURIComponent((invRole==='partner'?'Partner':'Crew')+' · Sauna Festival Portugal')+'&body='+encodeURIComponent('Name: '+nm+'\nEmail: '+email+'\nRole: '+invRole+'\n\n'+nt);
+    location.href='mailto:'+window.SFP_MAILTO+'?subject='+encodeURIComponent((invRole==='partner'?'Partner':'Crew')+' · Sauna Fest Portugal')+'&body='+encodeURIComponent('Name: '+nm+'\nEmail: '+email+'\nRole: '+invRole+'\n\n'+nt);
     iMsg.textContent='Your email app opens with your message ready. Press send and we will be in touch.';loyly();return;}
   $('iSubmit').disabled=true;$('iSubmit').textContent='Sending…';
   await Promise.race([rsvpInit(),new Promise(r=>setTimeout(r,10000))]);
