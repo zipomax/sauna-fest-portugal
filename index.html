@@ -3623,13 +3623,21 @@ addEventListener('touchend',()=>{if(gT&&gT.gate)SITE.lastIn=performance.now();gT
 const sFace=stage('face',{bg:COL.pink,h:2.55,disc:[COL.cream,.62],v:{az:.3,el:.18,target:new T3.Vector3(0,1.02,0)}});sFace.faces={};let faceN=0;
 const CUD={dx:.27,ry:.3};
 const DECKS=[];
-function djDeck(p){const d=new T3.Group(),ink=0x2a2523;p.root.add(d);d.position.set(0,0,DJ.z);
-  add(d,BOX,0xC8A27A,{p:[0,DJ.h-.03,0],s:[.95,.06,.46]});add(d,BOX,0xC8A27A,{p:[-.42,(DJ.h-.06)/2,0],s:[.05,DJ.h-.06,.4]});add(d,BOX,0xC8A27A,{p:[.42,(DJ.h-.06)/2,0],s:[.05,DJ.h-.06,.4]});
-  add(d,BOX,ink,{p:[-.17,DJ.h+.03,0],s:[.46,.06,.38]});add(d,new T3.CylinderGeometry(.16,.16,.02,40),0xbcbcbc,{p:[-.2,DJ.h+.07,0]});
-  const rec=new T3.Group();rec.position.set(-.2,DJ.h+.085,0);d.add(rec);add(rec,new T3.CylinderGeometry(.15,.15,.012,40),0x1E1918);add(rec,new T3.CylinderGeometry(.05,.05,.014,24),COL.pink);add(rec,BOX,COL.cream,{p:[.09,.008,0],s:[.05,.004,.012]});
-  add(d,BOX,0xbcbcbc,{p:[.0,DJ.h+.1,-.08],r:[0,.5,0],s:[.02,.02,.24]});
-  add(d,BOX,ink,{p:[.26,DJ.h+.03,0],s:[.24,.06,.36]});add(d,BOX,COL.pink,{p:[.26,DJ.h+.07,.09],s:[.1,.03,.03]});
-  inkify(d,null);DECKS.push(rec);}
+function djDeck(p){const d=new T3.Group(),ink=0x2a2523,wood=0xC8A27A,H=DJ.h;p.root.add(d);d.position.set(0,0,DJ.z);   // round3t-two-decks
+  // the table: top + two side legs
+  add(d,BOX,wood,{p:[0,H-.03,0],s:[1.18,.06,.46]});add(d,BOX,wood,{p:[-.555,(H-.06)/2,0],s:[.05,H-.06,.4]});add(d,BOX,wood,{p:[.555,(H-.06)/2,0],s:[.05,H-.06,.4]});
+  // a turntable each side: plinth, silver platter, black record with a pink label, a tonearm
+  for(const sx of[-1,1]){const x=sx*.35;
+    add(d,BOX,ink,{p:[x,H+.03,0],s:[.38,.06,.36]});add(d,new T3.CylinderGeometry(.145,.145,.02,40),0xbcbcbc,{p:[x-.02,H+.07,0]});
+    const rec=new T3.Group();rec.position.set(x-.02,H+.085,0);d.add(rec);add(rec,new T3.CylinderGeometry(.135,.135,.012,40),0x1E1918);add(rec,new T3.CylinderGeometry(.045,.045,.014,24),COL.pink);add(rec,BOX,COL.cream,{p:[.08,.008,0],s:[.045,.004,.012]});
+    add(d,new T3.CylinderGeometry(.022,.022,.03,16),0xbcbcbc,{p:[x+.14,H+.075,-.12]});add(d,BOX,0xbcbcbc,{p:[x+.1,H+.1,-.03],r:[0,.35,0],s:[.016,.016,.2]});
+    DECKS.push(rec);}
+  // the mixer in the middle: body, two channel faders, a crossfader, a few knobs
+  add(d,BOX,ink,{p:[0,H+.035,0],s:[.2,.07,.34]});
+  for(const fx of[-.045,.045])add(d,BOX,COL.cream,{p:[fx,H+.075,.04],s:[.02,.012,.07]});
+  add(d,BOX,COL.pink,{p:[0,H+.075,.13],s:[.07,.012,.022]});
+  for(const kx of[-.045,.045])for(const kz of[-.12,-.06])add(d,new T3.CylinderGeometry(.016,.016,.02,12),0xbcbcbc,{p:[kx,H+.08,kz]});
+  inkify(d,null);}
 const DJ={z:.4,h:.95};
 const GEST={
   scratch(T,t){const sc=Math.sin(t*13)*(Math.sin(t*1.7)>-.3?1:0),b=W.beat;DECKS.forEach(r=>r.rotation.y=-t*3.4+.9*sc);
