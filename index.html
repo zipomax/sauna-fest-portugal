@@ -305,6 +305,9 @@ button,select,input{font:inherit}
 .mtag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:10px;background:var(--cream);opacity:.7}
 @media(max-width:700px){.map{padding:6px}.map .vig{aspect-ratio:3/2}.mtag{font-size:8px;padding:3px 5px}.mtag.minor{display:none}}
 .map figcaption{margin-top:16px}
+/* round3r map zoom */
+@media(max-width:700px){.map:not(.zoomed) .mtag.tight{display:none}}
+.map .vig{touch-action:pan-y;cursor:zoom-in}.map.zoomed .vig{touch-action:none;cursor:grab}.map.zoomed .mtag.minor{display:inline-block}.mzoom{position:absolute;right:clamp(14px,3vw,48px);bottom:clamp(14px,3vw,48px);z-index:3;display:flex;flex-direction:column;gap:6px}.mzoom button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(251,239,220,.35);background:#0A3322;color:var(--cream);font:400 20px/1 var(--mono);cursor:pointer;display:grid;place-items:center;padding:0}.mzoom button:hover{background:#124a33}.mzhint{position:absolute;left:50%;bottom:clamp(14px,3vw,48px);transform:translateX(-50%);z-index:3;pointer-events:none;font:400 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:#0A3322;padding:6px 10px;border-radius:99px;opacity:.85;transition:opacity .4s}.map.mzused .mzhint{opacity:0}@media(max-width:700px){.mzoom{right:12px;bottom:12px}.mzoom button{width:34px;height:34px;font-size:18px}.mzhint{bottom:14px;font-size:9px}}
 /* finale */
 #finale{text-align:center;padding-bottom:0}
 #finale .vig{max-width:1080px;margin:0 auto}
@@ -3511,16 +3514,46 @@ const sMap=stage('map',{noGrain:1,bg:COL.bg,h:7.6,v:{az:0,el:.78,target:new T3.V
   // the names, as little tags that ride with the drawing
   const L=[['Sauna',-5.25,.75,1.75],['Swimming pool',-3.55,.15,1.6],['Apartments',-4.9,.75,.05,1],['Casa',-3.0,.95,-.95],['Viewing platform',-1.45,.5,-.2,1],['Forest café',.25,.75,.15],
     ['Dining area',2.05,.8,-.55,1],['Mill house',1.95,.9,1.1],['Mill cottage',1.35,.7,1.7,1],['River',3.55,.1,-.05,1],['Parking',3.1,.4,-2.05,1],['Yoga shala',3.85,1.0,-2.3],['Glamping',5.0,.75,-2.7,1],['River sauna',6.0,1.05,-2.62],['séchô',3.55,.72,-2.88,1],['Heatual',-4.85,.62,-.85,1],['Mobile sauna',-2.45,.55,-1.85,1]];
-  const box=S.el;S.tags=L.map(([t,x,y,z,minor])=>{const e=document.createElement('span');e.className='mtag'+(minor?' minor':'');e.textContent=t;box.appendChild(e);return {e,p:V3(x,y,z)};});
+  const box=S.el;S.tags=L.map(([t,x,y,z,minor])=>{const e=document.createElement('span');e.className='mtag'+(minor?' minor':'')+(/^(Swimming pool|Yoga shala)$/.test(t)?' tight':'');e.textContent=t;box.appendChild(e);return {e,p:V3(x,y,z)};});
   const v=V3();
-  S.post=(W2,H2)=>{const r=S.r;for(const g of S.tags){v.copy(g.p).add(G.position).project(S.cam);g.e.style.transform=`translate(${((v.x+1)/2*W2-r.left).toFixed(1)}px,${((1-v.y)/2*H2-r.top).toFixed(1)}px) translate(-50%,-100%)`;}};
-  S.step=dt=>{const r=S.r;if(r&&r.width)S.h=Math.max(6.6,(innerWidth<700?16.8:16.4)*r.height/r.width);
+  S.post=(W2,H2)=>{const r=S.r;for(const g of S.tags){v.copy(g.p).add(G.position).project(S.cam);const x=(v.x+1)/2*W2-r.left,y=(1-v.y)/2*H2-r.top;g.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;const hw=(g.w=g.w||g.e.offsetWidth)/2+4;g.e.style.visibility=(x<hw||x>r.width-hw||y<30||y>r.height+4)?'hidden':'';}};
+  S.step=dt=>{const r=S.r;if(r&&r.width)S.h=Math.max(6.6,(innerWidth<700?16.8:16.4)*r.height/r.width);if(S.mzStep)S.mzStep(dt);
     S.v.az=.06*Math.sin(S.t*.12);S.wheelR.rotation.z-=dt*1.4;
     for(const d of S.dash){d.u=(d.u+dt*.045)%1;const p=river.getPointAt(d.u),t=river.getTangentAt(d.u);d.m.position.set(p.x-t.z*d.o,.03,p.z+t.x*d.o);d.m.rotation.y=Math.atan2(-t.z,t.x);}
     S.pt=(S.pt||0)-dt;if(S.pt<0){S.pt=rr(.5,.8);const q=spawnPuff(S.chim.clone().add(G.position),V3(rr(.05,.15),rr(.25,.4),rr(-.05,.05)),rr(.12,.18),rr(2,2.8));if(q)q.vig=true;
       for(const c of S.mob)if(Math.random()<.5){const q3=spawnPuff(c.clone().add(G.position),V3(rr(.03,.1),rr(.2,.32),rr(-.04,.04)),rr(.07,.11),rr(1.6,2.2));if(q3)q3.vig=true;}
       const q2=spawnPuff(S.rsChim.clone().add(G.position),V3(rr(.05,.15),rr(.25,.4),rr(-.05,.05)),rr(.1,.15),rr(2,2.6));if(q2)q2.vig=true;}};}
 [sBig,sRiv,sMob,sPool,sSha,sMap].forEach(S=>inkify(S.g));
+// round3r-mapzoom: pinch / double-tap / + − to zoom the map, drag to move about once zoomed
+{const S=sMap,e=S.el;if(e){const f=e.parentElement,SE=Math.sin(S.v.el),MAX=4;S.mz=1;S.mzG=1;S.mp=V3();S.mpG=V3();S.vt0=S.v.target.clone();
+  const ui=document.createElement('div');ui.className='mzoom';ui.innerHTML='<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button>';f.appendChild(ui);
+  const hint=document.createElement('span');hint.className='mzhint';hint.setAttribute('aria-hidden','true');hint.textContent=matchMedia('(hover:none)').matches?'Pinch to zoom':'Zoom with + −';f.appendChild(hint);
+  const wpp=z=>{const r=S.r;return r&&r.height?S.hz/z/r.height:0;};   // world units per css pixel at zoom z
+  const clampP=(p,z)=>{const r=S.r;if(!r||!r.height)return p;const k=1-1/z,hw=S.hz*r.width/r.height/2*k,hd=S.hz/2/SE*k;p.x=clamp(p.x,-hw,hw);p.z=clamp(p.z,-hd,hd);return p;};
+  const setZ=(z,px,py,now)=>{z=clamp(z,1,MAX);const d=wpp(now?S.mz:S.mzG)-wpp(z),p=now?S.mp:S.mpG;p.x+=px*d;p.z+=py*d/SE;
+    S.mzG=z;if(now){S.mz=z;S.mpG.copy(clampP(S.mp,z));}clampP(S.mpG,z);if(z<=1.01){S.mpG.set(0,0,0);}f.classList.toggle('zoomed',z>1.01);f.classList.add('mzused');};
+  const pan=(dx,dy)=>{const w=wpp(S.mz);S.mp.x-=dx*w;S.mp.z-=dy*w/SE;clampP(S.mp,S.mz);S.mpG.copy(S.mp);};
+  S.mzStep=dt=>{S.hz=S.h;const k=1-Math.exp(-dt*9);S.mz+=(S.mzG-S.mz)*k;S.mp.lerp(S.mpG,k);S.h=S.hz/S.mz;S.v.target.copy(S.vt0).add(S.mp);};
+  const rel=(x,y)=>{const b=e.getBoundingClientRect();return [x-b.left-b.width/2,y-b.top-b.height/2];};
+  ui.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;setZ(b.dataset.z==='in'?S.mzG*1.6:S.mzG/1.6,0,0);});
+  // touch: two fingers pinch, one finger moves the map once zoomed (otherwise the page scrolls as usual)
+  let T=null,lastTap=0;
+  const tl=ev=>[...ev.touches].map(t=>({x:t.clientX,y:t.clientY}));
+  e.addEventListener('touchstart',ev=>{const p=tl(ev);
+    if(p.length===2){ev.preventDefault();const [a,b]=p;T={d:Math.hypot(a.x-b.x,a.y-b.y),z:S.mz,m:rel((a.x+b.x)/2,(a.y+b.y)/2)};return;}
+    if(p.length===1){const now=performance.now();if(now-lastTap<300){ev.preventDefault();const [x,y]=rel(p[0].x,p[0].y);setZ(S.mzG>1.3?1:2.5,x,y);lastTap=0;T=null;return;}lastTap=now;
+      T=S.mz>1.01?{x:p[0].x,y:p[0].y}:null;}},{passive:false});
+  e.addEventListener('touchmove',ev=>{if(!T)return;const p=tl(ev);
+    if(p.length===2&&T.d){ev.preventDefault();const [a,b]=p,m=rel((a.x+b.x)/2,(a.y+b.y)/2);setZ(T.z*Math.hypot(a.x-b.x,a.y-b.y)/T.d,m[0],m[1],true);pan(m[0]-T.m[0],m[1]-T.m[1]);T.m=m;lastTap=0;return;}
+    if(p.length===1&&T.x!=null){ev.preventDefault();pan(p[0].x-T.x,p[0].y-T.y);T.x=p[0].x;T.y=p[0].y;lastTap=0;}},{passive:false});
+  e.addEventListener('touchend',ev=>{const p=tl(ev);T=p.length===1&&S.mz>1.01?{x:p[0].x,y:p[0].y}:null;});
+  // desktop: trackpad pinch / ctrl+wheel zooms, drag moves once zoomed
+  e.addEventListener('wheel',ev=>{if(!ev.ctrlKey)return;ev.preventDefault();const [x,y]=rel(ev.clientX,ev.clientY);setZ(S.mz*Math.exp(-ev.deltaY*.01),x,y,true);},{passive:false});
+  let M=null;e.addEventListener('mousedown',ev=>{if(S.mz>1.01){M={x:ev.clientX,y:ev.clientY};ev.preventDefault();}});
+  addEventListener('mousemove',ev=>{if(!M)return;pan(ev.clientX-M.x,ev.clientY-M.y);M={x:ev.clientX,y:ev.clientY};});
+  addEventListener('mouseup',()=>{M=null;});
+  e.addEventListener('dblclick',ev=>{const [x,y]=rel(ev.clientX,ev.clientY);setZ(S.mzG>1.3?1:2.5,x,y);});}}
+
 sDa.v.target.y+=.55;
 [sWa,sAu,sDa].forEach(S=>{S.hBase=S.h;const st=S.step||(()=>{});S.step=dt=>{const e=S.el,p=e&&e.parentElement;
   if(p&&p.clientWidth&&e.clientWidth){const ref=innerWidth<700?Math.min(340,p.clientWidth*1.08):p.clientWidth*1.08;S.h=S.hBase*e.clientWidth/ref;}st(dt);};});
