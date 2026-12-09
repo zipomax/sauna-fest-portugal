@@ -808,7 +808,7 @@ main.page{overflow-x:clip}
           <div class="price">€350</div>
           <p class="lh">Incl.</p><ul><li>All rituals</li><li>All workshops</li><li>Food and hydration</li></ul><p class="lh">Excl.</p><ul><li class="no">Alcoholic beverages</li><li class="no">Accommodation</li></ul>
           <button class="btn big water" type="button" data-open="rsvp">Buy ticket</button>
-          <p class="small">Tickets open soon. Leave your email and you get the invitation first.</p>
+          <p class="small">Tickets on sale now, sold through 3cket.</p>
         </div>
       </div>
       <div class="c7 rv">
@@ -3952,7 +3952,7 @@ window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fet
   // the hero button opens the waitlist directly
   const J=$('bJoin');if(J)J.onclick=e=>{e.stopPropagation();const r=$('bRsvp');if(r)r.click();};
   // sticky waitlist bar (phones)
-  const bar=document.createElement('div');bar.id='sbar';bar.innerHTML='<span>€350 · 15–19 April<small>Tickets open soon · 120 guests</small></span><button class="btn water" type="button" data-open="rsvp">Tickets</button>';
+  const bar=document.createElement('div');bar.id='sbar';bar.innerHTML='<span>€350 · 15–19 April<small>Tickets on sale · 120 guests</small></span><button class="btn water" type="button" data-open="rsvp">Tickets</button>';
   document.body.appendChild(bar);bar.querySelector('button').addEventListener('click',()=>{const r=$('bRsvp');if(r&&$('rsvp').hidden)r.click();});
   // thermometer: warms up as you read, drops for the FAQ (the plunge)
   const T=$('temp'),Tb=T&&T.querySelector('b'),plunge=document.getElementById('practical'),tk=document.querySelector('#tickets .ticket'),fin=document.getElementById('finale');
@@ -4015,6 +4015,7 @@ window.__sfp={SITE,VIG,leave,enterHero,siteEl,bucketStep,bucket,zeTrip,cloth,fet
     f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});});
   addEventListener('resize',place);
 })();
+/* round3zb-tix */(()=>{const T='https://3cket.com/en/event/sauna-fest-portugal',b=document.getElementById('bRsvp');if(b){b.textContent='Tickets';b.onclick=e=>{e.preventDefault();window.open(T,'_blank','noopener');};}})();
 </script>
 
 </body>
