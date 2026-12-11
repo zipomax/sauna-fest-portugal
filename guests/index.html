@@ -75,6 +75,7 @@
           <label class="pick" for="file" style="color:var(--ink);letter-spacing:0;text-transform:none;font-size:16px;margin:0">Choose a photo</label>
           <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
           <p class="hint">A <b>vertical (portrait) photo</b> works best: it shows in a tall tile on your lineup card, like the preview. A clear photo of you, or you at work. JPG, PNG or WebP, up to 10 MB.</p>
+          <p class="hint" id="alt">You can also drag a photo onto the box, or copy it and paste it here (Ctrl+V, or ⌘V on a Mac).<br><b>Upload blocked?</b> Some work computers do not allow uploads. Open this page on your phone and send the photo from there, or email it to <a href="mailto:info@saunafest.pt?subject=Lineup%20photo" style="color:inherit">info@saunafest.pt</a> with your name.</p>
         </div>
       </div>
     </div>
@@ -148,8 +149,20 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
 
   // photo: checked, shrunk to max 2000 px, sent as JPEG
   let blob = null;
-  $('file').onchange = async e => {
-    const f = e.target.files[0]; blob = null; const pv = $('pv');
+  const fileIn = $('file');
+  fileIn.onchange = e => takeFile(e.target.files[0], e.target);
+  // other ways in, for computers that block the file picker: drag and drop, and paste
+  const pvBox = $('pv');
+  ['dragenter', 'dragover'].forEach(t => pvBox.addEventListener(t, e => { e.preventDefault(); pvBox.style.borderStyle = 'solid'; }));
+  pvBox.addEventListener('dragleave', () => { pvBox.style.borderStyle = ''; });
+  pvBox.addEventListener('drop', e => { e.preventDefault(); pvBox.style.borderStyle = ''; const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type)); if (f) takeFile(f); });
+  document.addEventListener('paste', e => {
+    const it = [...((e.clipboardData && e.clipboardData.items) || [])].find(x => x.kind === 'file' && /^image\//.test(x.type));
+    if (!it) return; e.preventDefault(); takeFile(it.getAsFile());
+  });
+  async function takeFile(f, input) {
+    const e = { target: input || { value: '' } };
+    blob = null; const pv = $('pv');
     pv.classList.remove('has'); pv.style.backgroundImage = ''; pv.textContent = 'No photo yet';
     if (!f) return;
     if (f.size > 10 * 1024 * 1024) { msg.textContent = 'That photo is over 10 MB. Please pick a smaller one.'; e.target.value = ''; return; }
@@ -164,7 +177,7 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
       pv.style.backgroundImage = 'url(' + URL.createObjectURL(blob) + ')'; pv.classList.add('has'); pv.textContent = '';
       msg.textContent = bmp.width > bmp.height * 1.05 ? 'This photo is horizontal. The lineup tile is vertical, so the sides will be cut off, as in the preview. A vertical photo will look better.' : '';
     } catch (err) { msg.textContent = 'This photo format did not open here. Please try a JPG or PNG.'; e.target.value = ''; }
-  };
+  }
 
   $('f').onsubmit = async e => {
     e.preventDefault();
