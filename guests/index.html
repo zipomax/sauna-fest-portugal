@@ -106,6 +106,9 @@
     <h2>Team view: <span id="tl"></span></h2>
     <p>Everything guests have sent, newest first. The site shows the newest visible bio and photo for each name. Hide a line to take it off the site.</p>
     <div id="list"></div>
+    <h2 style="margin-top:40px">Accommodation requests: <span id="stl"></span></h2>
+    <p>From the booking form on saunafest.pt, newest first. Mark each one once you have confirmed or cancelled it by email.</p>
+    <div id="stayList"></div>
   </section>
 </main>
 <script>
@@ -208,7 +211,7 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
   const m = location.hash.match(/[#&]k=([\w-]+)/);
   if (m) { key = m[1]; try { localStorage.setItem('sfp-team-key', key); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
   else { try { key = localStorage.getItem('sfp-team-key') || ''; } catch (e) {} }
-  if (key) loadTeam();
+  if (key) { loadTeam(); loadStay(); }
   addEventListener('hashchange', () => { if (/[#&]k=/.test(location.hash)) location.reload(); });
   async function loadTeam() {
     const r = await rpc('lineup_all', {}, { 'x-edit-key': key });
@@ -235,6 +238,25 @@ const NAMES = [{"g": "Sauna masters", "k": "michael", "name": "Michael Niedermai
       hb.onclick = async () => { hb.disabled = true; await rpc('lineup_hide', { entry: row.id, hide: !row.hidden }, { 'x-edit-key': key }); loadTeam(); };
       a.appendChild(hb); d.appendChild(a);
       c.append(img, d); list.appendChild(c);
+    });
+  }
+  async function loadStay() {
+    const r = await rpc('stay_all', {}, { 'x-edit-key': key });
+    if (!r.ok) { $('stl').textContent = 'not set up yet'; return; }
+    const rows = await r.json(), PK = { camping: 'Camping or van parking', glamping: 'Glamping tent', shared: 'Shared 4 bed', private: 'Private, two people', hotel: 'Hotel + shuttle' };
+    $('stl').textContent = rows.filter(x => x.status === 'new').length + ' new · ' + rows.length + ' total';
+    const list = $('stayList'); list.textContent = '';
+    rows.forEach(row => {
+      const c = document.createElement('div'); c.className = 'card' + (row.status !== 'new' ? ' off' : ''); c.style.gridTemplateColumns = '1fr';
+      const d = document.createElement('div');
+      const add = (tag, cls, txt) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = txt; d.appendChild(el); return el; };
+      add('h3', '', row.name + ' · ' + (PK[row.package] || row.package) + ' · ' + row.people + (row.people > 1 ? ' people' : ' person'));
+      add('div', 't', new Date(row.created_at).toLocaleString() + ' · ' + row.status);
+      const em = document.createElement('p'); const a1 = document.createElement('a'); a1.href = 'mailto:' + row.email + '?subject=' + encodeURIComponent('Your accommodation at Sauna Fest Portugal'); a1.textContent = row.email; em.appendChild(a1); if (row.phone) em.append(' · ' + row.phone); d.appendChild(em);
+      if (row.note) { add('div', 'k', 'Note'); add('p', '', row.note); }
+      const a = document.createElement('div'); a.className = 'a';
+      ['confirmed', 'cancelled', 'new'].filter(st => st !== row.status).forEach(st => { const b = document.createElement('button'); b.type = 'button'; b.textContent = st === 'new' ? 'Mark as new' : 'Mark ' + st; b.onclick = async () => { b.disabled = true; await rpc('stay_status', { entry: row.id, st }, { 'x-edit-key': key }); loadStay(); }; a.appendChild(b); });
+      d.appendChild(a); c.appendChild(d); list.appendChild(c);
     });
   }
 })();
