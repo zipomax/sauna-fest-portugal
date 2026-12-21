@@ -15,10 +15,10 @@
   }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
     (rows || []).forEach(function (row) {
       if (!row || !/^[a-z0-9-]+$/.test(row.k)) return;
-      var li = document.querySelector('.lineup li[data-k="' + row.k + '"]');
-      if (!li) return;
-      if (row.bio) li.dataset.desc = row.bio;
-      if (row.photo_url && row.photo_url.indexOf(PHOTO) === 0) li.dataset.photo = row.photo_url;
+      document.querySelectorAll('.lineup li[data-k="' + row.k + '"]').forEach(function (li) {
+        if (row.bio) li.dataset.desc = row.bio;
+        if (row.photo_url && row.photo_url.indexOf(PHOTO) === 0) li.dataset.photo = row.photo_url;
+      });
     });
   }).catch(function () {});
 })();
