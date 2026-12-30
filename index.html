@@ -817,7 +817,7 @@ body.navon #langHero{opacity:0;pointer-events:none}#langHero{transition:opacity 
 <li tabindex="0" role="button" aria-expanded="false" data-k="domhorsey" data-look="Tiago,,dance" data-photo="" data-desc="">Dom Horsey</li>
 <li tabindex="0" role="button" aria-expanded="false" data-k="daniel" data-look="Daniel,,clap" data-photo="daniel" data-desc="Our host at Serra Vida. The land, the river and the big sauna are his home ground.">Daniel Maciejewski<small>Serra Vida, Portugal</small></li></ul></div>
       <div class="rv"><h3>Musicians &amp; DJs</h3><ul><li tabindex="0" role="button" aria-expanded="false" data-k="leon" data-look="Kiko,,scratch" data-photo="" data-desc="">Leon</li><li tabindex="0" role="button" aria-expanded="false" data-k="maxmax" data-look="Max,,scratch" data-photo="" data-desc="">Max Maxx</li><li tabindex="0" role="button" aria-expanded="false" data-k="mahfoud" data-look="Paulo,,scratch" data-photo="" data-desc="">Mahfoud</li><li tabindex="0" role="button" aria-expanded="false" data-k="domhorsey" data-look="Tiago,,cello" data-photo="" data-desc="">Dom Horsey</li><li tabindex="0" role="button" aria-expanded="false" data-k="shonalisa" data-look="Leonor,long,scratch" data-photo="" data-desc="">Shona Lisa</li>
-<li tabindex="0" role="button" aria-expanded="false" data-k="pinhal" data-look="Bruno,,dance" data-photo="" data-desc="">Pinhal</li>
+<li tabindex="0" role="button" aria-expanded="false" data-k="pinhal" data-look="Duarte+Kiko,,duo" data-photo="" data-desc="">Pinhal</li>
 <li tabindex="0" role="button" aria-expanded="false" data-k="olivepage" data-look="Sofia,,dance" data-photo="" data-desc="">Olive Page</li></ul></div>
     </div>
   </section>
@@ -3678,7 +3678,7 @@ addEventListener('touchend',()=>{if(gT&&gT.gate)SITE.lastIn=performance.now();gT
 
 /* ---- lineup: hover (or tap) a name for a little card: who they are, their own character, a photo when we have one ---- */
 const sFace=stage('face',{bg:COL.pink,h:2.55,disc:[COL.cream,.62],v:{az:.3,el:.18,target:new T3.Vector3(0,1.02,0)}});sFace.faces={};let faceN=0;
-const CUD={dx:.27,ry:.3};
+const CUD={dx:.27,ry:.3},DUO={dx:.39,ry:.12};
 const DECKS=[];
 function djDeck(p){const d=new T3.Group(),ink=0x2a2523,wood=0xC8A27A,H=DJ.h;p.root.add(d);d.position.set(0,0,DJ.z);   // round3t-two-decks
   // the table: top + two side legs
@@ -3710,6 +3710,7 @@ function celloProp(p){const g=new T3.Group(),wood=0x4a2618,dark=0x2a2523,ink=0x2
 const GEST={
   cello(T,t){const k=Math.sin(t*2.4),b=W.beat;BOWS.forEach(w=>{w.position.x=-.12-.16*k;w.rotation.z=.08;});
     T.lsx=-1.55;T.lsz=-.02;T.le=-.7;T.rsx=-.4;T.rsz=-.3-.25*k;T.re=-.6+.12*k;T.lean=.12;T.hx=.15;T.hy=.2;T.hz=.08*Math.sin(t*1.2);return 'shut:smile';},
+  duo(T,t,j){if(!j)return GEST.cello(T,t);const b=W.beat,c=Math.abs(Math.sin(Math.PI*b/2));T.lsx=T.rsx=-1.1;T.le=T.re=-.7;T.lsz=.4*c+.05;T.rsz=-T.lsz;T.py=.86-.03*pulse(b,2);T.tilt=.06*Math.sin(Math.PI*b/2);T.hy=-.25;T.hz=.08*Math.sin(Math.PI*b/2);return 'happy:grin';},
   scratch(T,t){const sc=Math.sin(t*13)*(Math.sin(t*1.7)>-.3?1:0),b=W.beat;DECKS.forEach(r=>r.rotation.y=-t*3.4+.9*sc);
     T.rsx=-.95;T.re=-.7;T.rsz=-.06+.08*sc;T.lsx=-.95;T.le=-.7;T.lsz=.08+.04*Math.sin(t*5);T.lean=.18;T.hx=.18+.08*pulse(b,2);T.hy=-.15;T.py=.86-.025*pulse(b,2);return 'happy:grin';},
   cuddle(T,t,j){const sw=.03*Math.sin(t*1.3);if(!j){T.lsz=1.0;T.lsx=-.55;T.le=-1.9;T.rsz=-.12;T.tilt=-.07+sw;T.hz=-.2;T.hy=.3;}else{T.rsz=-.55;T.rsx=-.45;T.re=-1.5;T.lsz=.14;T.tilt=.09+sw;T.hz=.25;T.hy=-.35;}return 'shut:smile';},
@@ -3725,7 +3726,7 @@ const GEST={
   saw(T,t){const s2=Math.sin(t*7);T.rsx=-1.0;T.re=-.9+.6*s2;T.lsx=-.6;T.le=-1.0;T.lean=.3;T.hx=.3;return 'shut:o';}};
 function faceFor(li){const k=li.dataset.k;if(sFace.faces[k])return sFace.faces[k];
   const [base,head,g]=li.dataset.look.split(','),x=(faceN++)*4,o={};if(head)o.head=head;
-  if(base.includes('+')){const pair=base.split('+').map((b,j)=>{const [bb,hh]=b.split(':'),oo={};if(hh)oo.head=hh;const sd=j?1:-1;return vPerson(bb,sFace.g,oo,function(T,dt){this.root.position.set(x+sd*CUD.dx,0,0);this.root.rotation.y=.3-sd*CUD.ry;return GEST[g](T,W.t,j);});});const P={pair,fx:x,root:{set visible(v){pair.forEach(q=>q.root.visible=v);}}};return sFace.faces[k]=P;}
+  if(base.includes('+')){const pair=base.split('+').map((b,j)=>{const [bb,hh]=b.split(':'),oo={};if(hh)oo.head=hh;const sd=j?1:-1;return vPerson(bb,sFace.g,oo,function(T,dt){const C=g==='duo'?DUO:CUD;this.root.position.set(x+sd*C.dx,0,0);this.root.rotation.y=.3-sd*C.ry;return GEST[g](T,W.t,j);});});if(g==='duo')celloProp(pair[0]);const P={pair,fx:x,root:{set visible(v){pair.forEach(q=>q.root.visible=v);}}};return sFace.faces[k]=P;}
   const p=vPerson(base,sFace.g,o,function(T,dt){this.root.position.set(x,0,0);this.root.rotation.y=.3;return GEST[g](T,W.t);});p.fx=x;if(g==='scratch')djDeck(p);if(g==='cello')celloProp(p);return sFace.faces[k]=p;}
 const whoEl=$('who'),whoMini=whoEl.querySelector('.mini');let whoLi=null;
 const whoInline=()=>innerWidth<700||matchMedia('(pointer:coarse)').matches,whoHome=whoEl.parentNode;
